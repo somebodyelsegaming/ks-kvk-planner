@@ -116,3 +116,15 @@ def test_is_waitlisted_until_placed_by_hand(client, app, add, test_event):
     )
     assert _rows(app, "SELECT slot_index, is_locked FROM assignments") == [(7, 1)]
     assert "Whale" in client.get(f"/event/{uid}/finalized").text
+
+
+def test_avatar_from_the_lookup_is_stored_only_if_safe(app, add):
+    add(avatar_url="https://example.test/a.png")
+    add(avatar_url="")
+    assert _rows(app, "SELECT avatar_url FROM submissions") == [
+        ("https://example.test/a.png",)
+    ]
+    add(player_id="456", avatar_url="javascript:alert(1)")
+    assert _rows(app, "SELECT avatar_url FROM submissions WHERE player_id = '456'") == [
+        (None,)
+    ]

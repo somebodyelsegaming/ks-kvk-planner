@@ -295,7 +295,7 @@ def add_player(event_uid):
 
     Resources are stored as 0 and no time slots are stored, so automatic
     distribution waitlists the player instead of guessing a time. If the player
-    already submitted a day, only the name and alliance are updated.
+    already submitted a day, only the name, alliance and avatar are updated.
     """
     db = database.get_db()
     secret = g.admin_secret
@@ -309,6 +309,7 @@ def add_player(event_uid):
     player_id = "".join(request.form.get("player_id", "").split())
     player_name = request.form.get("player_name", "").strip()
     alliance_name = request.form.get("alliance_name", "").strip()
+    avatar_url = validate_safe_url(request.form.get("avatar_url"))
     active_days = get_ordered_active_days(g.event["active_days"])
     days = [day for day in active_days if day in request.form.getlist("days")]
 
@@ -327,10 +328,11 @@ def add_player(event_uid):
         ).fetchone()
         if existing:
             db.execute(
-                "UPDATE submissions SET player_name = ?, alliance_name = ? WHERE id = ?",
+                "UPDATE submissions SET player_name = ?, alliance_name = ?, avatar_url = COALESCE(?, avatar_url) WHERE id = ?",
                 (
                     player_name,
                     alliance_name or existing["alliance_name"],
+                    avatar_url,
                     existing["id"],
                 ),
             )
@@ -345,6 +347,7 @@ def add_player(event_uid):
                 score=0,
                 raw_data=dict.fromkeys(DAY_FORM_CONFIG[day_type], 0),
                 feasible_slots_json="[]",
+                avatar_url=avatar_url,
             )
     db.commit()
 

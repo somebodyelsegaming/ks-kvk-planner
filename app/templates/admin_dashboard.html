@@ -150,10 +150,11 @@
                   class="hidden w-full border-t border-kvk-gray-700 pt-4 space-y-4">
                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <input type="hidden" name="secret" value="{{ secret }}">
+                <input type="hidden" name="avatar_url">
                 <p class="text-sm text-gray-400">{{ t('admin_add_player_help') }}</p>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <label class="block text-sm text-gray-300">{{ t('player_form_id_label') }}
-                        <input type="text" inputmode="numeric" name="player_id" required class="mt-1 block w-full bg-kvk-gray-700 border-kvk-gray-700 rounded-md text-gray-200">
+                    <label class="block text-sm text-gray-300">{{ t('player_form_id_label') }} <span data-lookup-status class="ml-2 text-xs text-gray-400" aria-live="polite"></span>
+                        <input type="text" inputmode="numeric" name="player_id" required onchange="lookupNewPlayer(this.form)" class="mt-1 block w-full bg-kvk-gray-700 border-kvk-gray-700 rounded-md text-gray-200">
                     </label>
                     <label class="block text-sm text-gray-300">{{ t('player_form_name_label') }}
                         <input type="text" name="player_name" required class="mt-1 block w-full bg-kvk-gray-700 border-kvk-gray-700 rounded-md text-gray-200">
@@ -441,8 +442,50 @@
         drawerPointsLabel: {{ t('drawer_points_label')|tojson }},
         drawerConfirmReplace: {{ t('drawer_confirm_replace')|tojson }},
         orFewerTemplate: {{ t('insights_or_fewer')|tojson }},
-        showingTopTemplate: {{ t('insights_showing_top')|tojson }}
+        showingTopTemplate: {{ t('insights_showing_top')|tojson }},
+        lookupFetching: {{ t('player_form_fetching')|tojson }},
+        lookupFound: {{ t('player_form_found')|tojson }},
+        lookupNotFound: {{ t('player_form_not_found')|tojson }},
+        lookupUnavailable: {{ t('player_form_lookup_unavailable')|tojson }}
     };
+
+    // Fill in the Add Player form from the player ID, like the player form does
+    async function lookupNewPlayer(form) {
+        const status = form.querySelector('[data-lookup-status]');
+        const fid = form.player_id.value.replace(/\s+/g, '');
+        form.avatar_url.value = '';
+        status.textContent = '';
+        if (!/^\d+$/.test(fid)) return;
+
+        status.textContent = I18N_ADMIN.lookupFetching;
+        let message = I18N_ADMIN.lookupUnavailable;
+        let player = {};
+        try {
+            const response = await fetch('/api/proxy/player', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': form.csrf_token.value
+                },
+                body: JSON.stringify({ fid })
+            });
+            if (response.ok) {
+                player = await response.json();
+                message = I18N_ADMIN.lookupFound;
+            } else if (response.status === 404) {
+                message = I18N_ADMIN.lookupNotFound;
+            }
+        } catch (err) {
+            console.error('Player lookup error:', err);
+        }
+
+        // Ignore a slow answer for an ID that has since been changed
+        if (form.player_id.value.replace(/\s+/g, '') !== fid) return;
+        if (player.nickname) form.player_name.value = player.nickname;
+        if (player.alliance) form.alliance_name.value = player.alliance;
+        form.avatar_url.value = player.avatar_url || '';
+        status.textContent = message;
+    }
 
     function updateRigidWhales(day, maxSlots) {
         maxSlots = parseInt(maxSlots, 10);
