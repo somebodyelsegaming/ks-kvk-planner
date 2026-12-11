@@ -69,7 +69,8 @@ def fetch_player_info(fid: str) -> dict | None:
     headers = {"Authorization": f"Bearer {Config.MIGHTPULSE_API_KEY}"}
 
     try:
-        resp = requests.get(url, headers=headers, timeout=5)
+        # MightPulse spends up to 10s finding a player it has never seen before
+        resp = requests.get(url, headers=headers, timeout=15)
         if resp.status_code == 200:
             data = resp.json()
             if data.get("ok"):
