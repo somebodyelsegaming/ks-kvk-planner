@@ -28,6 +28,7 @@ from ..services import (
     create_or_replace_submission,
     delete_player_submissions_and_assignments,
     get_event_by_uid,
+    get_locked_days,
 )
 from ..utils import (
     parse_json_list,
@@ -301,9 +302,17 @@ def submit(event_uid):
         existing_profile["backpack_url"] if existing_profile else None
     )
 
+    # Anyone can submit under any player ID, so a day leadership has locked is
+    # left exactly as it is. Other days still update.
+    locked_days = get_locked_days(db, event_uid, player_id)
+    kept_days = []
+
     for day_type, field_mapping in DAY_FORM_CONFIG.items():
         feasible_slots = request.form.get(f"slots-{day_type}", "[]")
         if feasible_slots == "[]":
+            continue
+        if day_type in locked_days:
+            kept_days.append(day_type)
             continue
 
         raw_data = {
@@ -329,36 +338,34 @@ def submit(event_uid):
                 backpack_url=effective_backpack,
             )
 
-    # Keep player profile info consistent across all existing days for this player in this event
-    if alliance_name:
-        db.execute(
-            "UPDATE submissions SET player_name = ?, alliance_name = ? WHERE event_uid = ? AND player_id = ?",
-            (player_name, alliance_name, event_uid, player_id),
-        )
-    else:
-        db.execute(
-            "UPDATE submissions SET player_name = ? WHERE event_uid = ? AND player_id = ?",
-            (player_name, event_uid, player_id),
-        )
-    if avatar_url:
-        db.execute(
-            "UPDATE submissions SET avatar_url = ? WHERE event_uid = ? AND player_id = ?",
-            (avatar_url, event_uid, player_id),
-        )
-    if backpack_url:
-        db.execute(
-            "UPDATE submissions SET backpack_url = ? WHERE event_uid = ? AND player_id = ?",
-            (backpack_url, event_uid, player_id),
-        )
+    # Keep player profile info consistent across this player's other unlocked days
+    profile = {
+        "player_name": player_name,
+        "alliance_name": alliance_name,
+        "avatar_url": avatar_url,
+        "backpack_url": backpack_url,
+    }
+    for day_type in DAY_FORM_CONFIG:
+        if day_type in locked_days:
+            continue
+        for column, value in profile.items():
+            if value:
+                db.execute(
+                    f"UPDATE submissions SET {column} = ? WHERE event_uid = ? AND player_id = ? AND day_type = ?",
+                    (value, event_uid, player_id, day_type),
+                )
 
     db.commit()
 
+    session["kept_days"] = kept_days
     return redirect(url_for("public.submission_success"))
 
 
 @public_bp.route("/submission-success")
 def submission_success():
-    return render_template("submission_success.html")
+    return render_template(
+        "submission_success.html", kept_days=session.pop("kept_days", [])
+    )
 
 
 @public_bp.route("/event/<event_uid>/schedule")

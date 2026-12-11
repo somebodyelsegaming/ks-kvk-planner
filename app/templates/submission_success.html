@@ -31,6 +31,12 @@
         <div class="bg-kvk-gray-800 p-6 rounded-xl shadow-lg border border-kvk-gray-700 text-center">
             <h1 class="text-3xl font-bold mb-4 text-green-400">{{ t('sub_success_heading') }}</h1>
             <p class="mb-6 text-gray-300">{{ t('sub_success_message') }}</p>
+            {% if kept_days %}
+            <div class="mb-6 p-4 rounded-md bg-amber-900/40 border border-amber-500/30 text-amber-200">
+                <p>{{ t('sub_success_kept_days') }}</p>
+                <p class="font-bold mt-2">{% for day in kept_days %}{{ t('day_' ~ day) }}{% if not loop.last %}, {% endif %}{% endfor %}</p>
+            </div>
+            {% endif %}
             <a href="{{ url_for('public.index') }}" class="text-kvk-gold hover:underline">{{ t('sub_success_home_link') }}</a>
         </div>
     </div>

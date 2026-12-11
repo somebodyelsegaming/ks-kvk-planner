@@ -154,6 +154,7 @@
     "sub_success_page_title": "提交成功 - KingShot 规划器",
     "sub_success_heading": "报名已记录！",
     "sub_success_message": "感谢您的配合，您的预约申请已成功记录。您可以关闭此窗口。",
+    "sub_success_kept_days": "以下活动日的预约已锁定，因此未作更改。如需更改，请联系管理层。",
     "sub_success_home_link": "返回首页",
 
     "pub_schedule_page_title": "最终排班表 - {event_name}",

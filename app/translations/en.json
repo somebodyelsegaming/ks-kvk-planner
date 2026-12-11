@@ -154,6 +154,7 @@
     "sub_success_page_title": "Submission Successful - KingShot Planner",
     "sub_success_heading": "Submission Recorded!",
     "sub_success_message": "Thank you, your submission has been successfully recorded. You can close this window.",
+    "sub_success_kept_days": "Your appointment is already locked for the days below, so they were not changed. Ask your leadership if you need a change.",
     "sub_success_home_link": "Return to Home Page",
 
     "pub_schedule_page_title": "Finalized Schedule - {event_name}",

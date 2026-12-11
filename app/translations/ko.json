@@ -154,6 +154,7 @@
     "sub_success_page_title": "제출 완료 - KingShot 플래너",
     "sub_success_heading": "신청이 접수되었습니다!",
     "sub_success_message": "감사합니다. 관직 예약 신청이 정상적으로 기록되었습니다. 이제 창을 닫으셔도 됩니다.",
+    "sub_success_kept_days": "아래 일차의 예약은 이미 확정되어 변경되지 않았습니다. 변경이 필요하면 운영진에게 문의하세요.",
     "sub_success_home_link": "홈페이지로 돌아가기",
 
     "pub_schedule_page_title": "확정 일정표 - {event_name}",
