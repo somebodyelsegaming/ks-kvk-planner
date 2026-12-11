@@ -453,8 +453,13 @@
     async function lookupNewPlayer(form) {
         const status = form.querySelector('[data-lookup-status]');
         const fid = form.player_id.value.replace(/\s+/g, '');
+        const details = { nickname: form.player_name, alliance: form.alliance_name };
         form.avatar_url.value = '';
         status.textContent = '';
+        // Drop what an earlier lookup filled in, but keep anything typed by hand
+        for (const input of Object.values(details)) {
+            if (input.value && input.value === input.dataset.lookup) input.value = '';
+        }
         if (!/^\d+$/.test(fid)) return;
 
         status.textContent = I18N_ADMIN.lookupFetching;
@@ -481,8 +486,10 @@
 
         // Ignore a slow answer for an ID that has since been changed
         if (form.player_id.value.replace(/\s+/g, '') !== fid) return;
-        if (player.nickname) form.player_name.value = player.nickname;
-        if (player.alliance) form.alliance_name.value = player.alliance;
+        for (const [key, input] of Object.entries(details)) {
+            if (player[key]) input.value = player[key];
+            input.dataset.lookup = player[key] ? input.value : '';
+        }
         form.avatar_url.value = player.avatar_url || '';
         status.textContent = message;
     }
