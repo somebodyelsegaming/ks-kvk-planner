@@ -23,7 +23,8 @@ import app
 
 from .. import database, logic, services
 from ..auth import require_admin
-from ..constants import compute_score
+from ..constants import DAY_FORM_CONFIG, compute_score
+from ..i18n import translate
 from ..logic import (
     compute_event_insights,
     generate_slot_labels,
@@ -285,6 +286,72 @@ def manual_assign(event_uid):
     return redirect(
         url_for("admin.admin_dashboard", event_uid=event_uid, secret=secret)
     )
+
+
+@admin_bp.route("/<event_uid>/add_player", methods=["POST"])
+@require_admin
+def add_player(event_uid):
+    """Add a player who never filled in the form, so an admin can place them by hand.
+
+    Resources are stored as 0 and no time slots are stored, so automatic
+    distribution waitlists the player instead of guessing a time. If the player
+    already submitted a day, only the name and alliance are updated.
+    """
+    db = database.get_db()
+    secret = g.admin_secret
+
+    def back(message: str, category: str):
+        flash(message, category)
+        return redirect(
+            url_for("admin.admin_dashboard", event_uid=event_uid, secret=secret)
+        )
+
+    player_id = "".join(request.form.get("player_id", "").split())
+    player_name = request.form.get("player_name", "").strip()
+    alliance_name = request.form.get("alliance_name", "").strip()
+    active_days = get_ordered_active_days(g.event["active_days"])
+    days = [day for day in active_days if day in request.form.getlist("days")]
+
+    if not player_id.isdecimal():
+        return back(translate("player_form_err_id_numeric"), "error")
+    player_id = "".join(str(int(ch)) for ch in player_id)
+    if not player_name:
+        return back(translate("player_form_err_name_required"), "error")
+    if not days:
+        return back(translate("admin_add_player_err_no_days"), "error")
+
+    for day_type in days:
+        existing = db.execute(
+            "SELECT id, alliance_name FROM submissions WHERE event_uid = ? AND player_id = ? AND day_type = ?",
+            (event_uid, player_id, day_type),
+        ).fetchone()
+        if existing:
+            db.execute(
+                "UPDATE submissions SET player_name = ?, alliance_name = ? WHERE id = ?",
+                (
+                    player_name,
+                    alliance_name or existing["alliance_name"],
+                    existing["id"],
+                ),
+            )
+        else:
+            services.create_or_replace_submission(
+                db=db,
+                event_uid=event_uid,
+                day_type=day_type,
+                player_id=player_id,
+                player_name=player_name,
+                alliance_name=alliance_name or "-",
+                score=0,
+                raw_data=dict.fromkeys(DAY_FORM_CONFIG[day_type], 0),
+                feasible_slots_json="[]",
+            )
+    db.commit()
+
+    audit_logger.info(
+        f"ADMIN: Add player {player_name} ({player_id}) for {', '.join(days)} in event {event_uid}"
+    )
+    return back(translate("admin_add_player_done", player=player_name), "success")
 
 
 @admin_bp.route("/<event_uid>/distribute", methods=["POST"])

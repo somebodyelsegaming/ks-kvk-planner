@@ -130,6 +130,12 @@
                                 <input type="file" name="submissions_file" accept=".json" class="hidden" onchange="this.form.submit()">
                             </label>
                         </form>
+
+                        <button type="button" onclick="document.getElementById('add-player-panel').classList.toggle('hidden')"
+                                class="bg-kvk-gray-700 text-white font-bold py-2 px-4 rounded-md hover:bg-kvk-gray-600 transition duration-300 flex items-center gap-1 border border-kvk-gray-600">
+                            <span class="text-kvk-gold" aria-hidden="true">+</span>
+                            {{ t('admin_add_player') }}
+                        </button>
                     </div>
                 </div>
             </div>
@@ -138,6 +144,34 @@
 
                 <a href="{{ finalized_url }}" target="_blank" class="bg-green-600 text-white font-bold py-2 px-4 rounded-md hover:bg-green-700 transition duration-300">{{ t('admin_finalized_btn') }}</a>
             </div>
+
+            <!-- data-no-ajax: the AJAX handler does not refresh the flash messages above -->
+            <form id="add-player-panel" action="{{ url_for('admin.add_player', event_uid=event.uid) }}" method="POST" data-no-ajax
+                  class="hidden w-full border-t border-kvk-gray-700 pt-4 space-y-4">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="secret" value="{{ secret }}">
+                <p class="text-sm text-gray-400">{{ t('admin_add_player_help') }}</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <label class="block text-sm text-gray-300">{{ t('player_form_id_label') }}
+                        <input type="text" inputmode="numeric" name="player_id" required class="mt-1 block w-full bg-kvk-gray-700 border-kvk-gray-700 rounded-md text-gray-200">
+                    </label>
+                    <label class="block text-sm text-gray-300">{{ t('player_form_name_label') }}
+                        <input type="text" name="player_name" required class="mt-1 block w-full bg-kvk-gray-700 border-kvk-gray-700 rounded-md text-gray-200">
+                    </label>
+                    <label class="block text-sm text-gray-300">{{ t('player_form_alliance_label') }}
+                        <input type="text" name="alliance_name" class="mt-1 block w-full bg-kvk-gray-700 border-kvk-gray-700 rounded-md text-gray-200">
+                    </label>
+                </div>
+                <div class="flex flex-wrap items-center gap-4">
+                    {% for day in active_days %}
+                    <label class="inline-flex items-center gap-2 text-gray-300">
+                        <input type="checkbox" name="days" value="{{ day }}" class="rounded bg-kvk-gray-700 border-kvk-gray-600 text-kvk-gold focus:ring-kvk-gold">
+                        {{ t('day_' ~ day) }}
+                    </label>
+                    {% endfor %}
+                    <button type="submit" class="bg-kvk-gold text-kvk-gray-900 font-bold py-2 px-4 rounded-md hover:bg-amber-500 transition duration-300">{{ t('admin_add_player') }}</button>
+                </div>
+            </form>
         </div>
 
         <!-- Tab Buttons -->
