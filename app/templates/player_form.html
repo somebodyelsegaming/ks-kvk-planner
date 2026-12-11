@@ -234,7 +234,7 @@
                                     </div>
                                     <div class="hidden" id="hours-container-construction">
                                         <label class="block text-[10px] uppercase text-gray-500 mb-1">{{ t('common_hours') }}</label>
-                                        <input type="number" id="hours-construction" min="0" max="23" placeholder="0" class="dynamic-input w-full bg-kvk-gray-700 border-kvk-gray-700 rounded-md text-gray-200 text-sm">
+                                        <input type="number" id="hours-construction" min="0" placeholder="0" class="dynamic-input w-full bg-kvk-gray-700 border-kvk-gray-700 rounded-md text-gray-200 text-sm">
                                     </div>
                                     <div id="minutes-container-construction">
                                         <label class="block text-[10px] uppercase text-gray-500 mb-1">{{ t('common_minutes') }}</label>
@@ -285,7 +285,7 @@
                                     </div>
                                     <div class="hidden" id="hours-container-research">
                                         <label class="block text-[10px] uppercase text-gray-500 mb-1">{{ t('common_hours') }}</label>
-                                        <input type="number" id="hours-research" min="0" max="23" placeholder="0" class="dynamic-input w-full bg-kvk-gray-700 border-kvk-gray-700 rounded-md text-gray-200 text-sm">
+                                        <input type="number" id="hours-research" min="0" placeholder="0" class="dynamic-input w-full bg-kvk-gray-700 border-kvk-gray-700 rounded-md text-gray-200 text-sm">
                                     </div>
                                     <div id="minutes-container-research">
                                         <label class="block text-[10px] uppercase text-gray-500 mb-1">{{ t('common_minutes') }}</label>
@@ -331,7 +331,7 @@
                                 </div>
                                 <div class="hidden" id="hours-container-training">
                                     <label class="block text-[10px] uppercase text-gray-500 mb-1">{{ t('common_hours') }}</label>
-                                    <input type="number" id="hours-training" min="0" max="23" placeholder="0" class="dynamic-input w-full bg-kvk-gray-700 border-kvk-gray-700 rounded-md text-gray-200 text-sm">
+                                    <input type="number" id="hours-training" min="0" placeholder="0" class="dynamic-input w-full bg-kvk-gray-700 border-kvk-gray-700 rounded-md text-gray-200 text-sm">
                                 </div>
                                 <div id="minutes-container-training">
                                     <label class="block text-[10px] uppercase text-gray-500 mb-1">{{ t('common_minutes') }}</label>
@@ -648,17 +648,7 @@
 
                 [daysInput, hoursInput, minsInput].forEach(input => {
                     ['input', 'change'].forEach(evtName => {
-                        input.addEventListener(evtName, () => {
-                            // Basic validation: only cap hours/mins if we are in a higher unit mode
-                            if (input === hoursInput && !daysContainer.classList.contains('hidden')) {
-                                if (parseInt(input.value) > 23) input.value = 23;
-                            }
-                            if (input === minsInput && (!hoursContainer.classList.contains('hidden') || !daysContainer.classList.contains('hidden'))) {
-                                if (parseInt(input.value) > 59) input.value = 59;
-                            }
-                            
-                            calculateTotal();
-                        });
+                        input.addEventListener(evtName, calculateTotal);
                     });
                 });
             });
