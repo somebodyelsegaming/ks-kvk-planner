@@ -673,7 +673,11 @@ def test_overwrite_clears_assignments(client, app):
         ).fetchone()[0]
         assert count == 2
 
-    # 5. Overwrite with ONLY training
+    # 5. Unlock training, then overwrite with ONLY training
+    client.post(
+        f"/admin/{uid}/unlock",
+        data={"secret": secret, "slot_index": "0", "day_type": "training"},
+    )
     client.post(
         f"/event/{uid}/submit",
         data={

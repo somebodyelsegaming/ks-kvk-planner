@@ -154,6 +154,7 @@
     "sub_success_page_title": "تم التسجيل بنجاح - مخطط KingShot",
     "sub_success_heading": "تم تسجيل طلبك!",
     "sub_success_message": "شكراً لك، تم حفظ بياناتك بنجاح. يمكنك إغلاق هذه النافذة الآن.",
+    "sub_success_kept_days": "موعدك مثبت بالفعل في الأيام التالية، لذلك لم يتم تغييرها. تواصل مع القيادة إذا كنت بحاجة إلى تغيير.",
     "sub_success_home_link": "العودة إلى الصفحة الرئيسية",
 
     "pub_schedule_page_title": "الجدول النهائي - {event_name}",

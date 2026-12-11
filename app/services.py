@@ -172,6 +172,17 @@ def get_assignments_for_event(
     ).fetchall()
 
 
+def get_locked_days(
+    db: sqlite3.Connection, event_uid: str, player_id: str
+) -> list[str]:
+    """Return the day types on which this player's appointment is locked."""
+    rows = db.execute(
+        "SELECT day_type FROM assignments WHERE event_uid = ? AND player_id = ? AND is_locked = 1",
+        (event_uid, player_id),
+    ).fetchall()
+    return [row[0] for row in rows]
+
+
 def create_or_replace_submission(
     db: sqlite3.Connection,
     event_uid: str,

@@ -154,6 +154,7 @@
     "sub_success_page_title": "Inscrição Enviada - Planejador KingShot",
     "sub_success_heading": "Inscrição Registrada!",
     "sub_success_message": "Obrigado, sua inscrição foi registrada com sucesso. Você já pode fechar esta janela.",
+    "sub_success_kept_days": "Seu horário já está bloqueado nos dias abaixo, por isso eles não foram alterados. Fale com a liderança se precisar de uma mudança.",
     "sub_success_home_link": "Voltar à Página Inicial",
 
     "pub_schedule_page_title": "Cronograma Final - {event_name}",
