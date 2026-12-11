@@ -101,7 +101,10 @@ def create_app() -> Flask:
             )
         response.headers["X-Frame-Options"] = "DENY"
         response.headers["X-Content-Type-Options"] = "nosniff"
-        response.headers["Referrer-Policy"] = "no-referrer"
+        # Nothing is sent cross-origin, so admin secrets in URLs stay private.
+        # Not "no-referrer": Flask-WTF requires a same-origin referrer on HTTPS
+        # POSTs, so suppressing it makes every form fail with a 400.
+        response.headers["Referrer-Policy"] = "same-origin"
         response.headers["Strict-Transport-Security"] = (
             "max-age=31536000; includeSubDomains"
         )
