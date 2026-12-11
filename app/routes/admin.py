@@ -376,32 +376,50 @@ def export_csv(event_uid, day_type):
     db = database.get_db()
     event = g.event
 
-    # Fetch locked assignments joined with submissions to get player name
+    if day_type not in get_ordered_active_days(event["active_days"]):
+        return "Day not found", 404
+
     assignments = db.execute(
         """
-        SELECT a.day_type, a.player_id, s.player_name, a.slot_index
+        SELECT a.slot_index, a.player_id, a.is_locked, s.player_name, s.alliance_name
         FROM assignments a
-        JOIN submissions s ON a.event_uid = s.event_uid AND a.day_type = s.day_type AND a.player_id = s.player_id
-        WHERE a.event_uid = ? AND a.day_type = ? AND a.is_locked = 1
-        ORDER BY a.slot_index ASC
+        LEFT JOIN submissions s ON a.event_uid = s.event_uid AND a.day_type = s.day_type AND a.player_id = s.player_id
+        WHERE a.event_uid = ? AND a.day_type = ?
         """,
         (event_uid, day_type),
     ).fetchall()
+    by_slot = {a["slot_index"]: a for a in assignments}
 
     slot_count = event["slot_count"] if event["slot_count"] is not None else 49
-    slot_labels = generate_slot_labels(slot_count)
 
     output = io.StringIO()
     writer = csv.writer(output)
-    writer.writerow(["Event Type", "Player ID", "Player Name", "Appointment Slot"])
-    for a in assignments:
-        slot_idx = a["slot_index"]
-        slot_lbl = (
-            slot_labels[slot_idx]
-            if slot_idx is not None and 0 <= slot_idx < len(slot_labels)
-            else ""
-        )
-        writer.writerow([a["day_type"], a["player_id"], a["player_name"], slot_lbl])
+    writer.writerow(
+        [
+            "Event Type",
+            "Player ID",
+            "Player Name",
+            "Appointment Slot",
+            "Status",
+            "Alliance",
+        ]
+    )
+    # One row per slot, so open slots are visible too
+    for slot_index, slot_label in enumerate(generate_slot_labels(slot_count)):
+        a = by_slot.get(slot_index)
+        if a is None:
+            writer.writerow([day_type, "", "", slot_label, "Open", ""])
+        else:
+            writer.writerow(
+                [
+                    day_type,
+                    a["player_id"],
+                    a["player_name"],
+                    slot_label,
+                    "Locked" if a["is_locked"] else "Tentative",
+                    a["alliance_name"],
+                ]
+            )
 
     output.seek(0)
     return Response(
