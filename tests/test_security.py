@@ -45,10 +45,7 @@ def test_security_headers_present(client):
     assert resp.status_code == 200
     assert resp.headers.get("X-Frame-Options") == "DENY"
     assert resp.headers.get("X-Content-Type-Options") == "nosniff"
-    assert resp.headers.get("Referrer-Policy") in (
-        "no-referrer",
-        "strict-origin-when-cross-origin",
-    )
+    assert resp.headers.get("Referrer-Policy") == "same-origin"
     assert "Strict-Transport-Security" in resp.headers
 
 
