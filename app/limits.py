@@ -5,10 +5,23 @@ real ceiling is the limit times the number of workers. That is enough to stop
 floods without needing another service.
 """
 
+from flask import request
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
 
-limiter = Limiter(key_func=get_remote_address, storage_uri="memory://")
+from config import Config
+
+
+def visitor_address() -> str:
+    """Return the address to count requests against."""
+    if Config.CLIENT_IP_HEADER:
+        address = request.headers.get(Config.CLIENT_IP_HEADER, "").strip()
+        if address:
+            return address
+    return get_remote_address()
+
+
+limiter = Limiter(key_func=visitor_address, storage_uri="memory://")
 
 SUBMIT = "20 per minute; 200 per hour"
 CREATE = "5 per minute; 20 per hour"

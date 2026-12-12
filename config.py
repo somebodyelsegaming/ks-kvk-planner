@@ -19,6 +19,10 @@ class Config:
     )
     # Per-visitor limits on public routes. Behind a proxy, also set
     # TRUST_PROXY_HEADERS, or every visitor shares one limit.
+    # Some hosts send the visitor's address in their own header (Railway uses
+    # X-Real-IP). Name it only if the host always sets it, since visitors could
+    # fake it otherwise.
+    CLIENT_IP_HEADER = os.environ.get("CLIENT_IP_HEADER", "")
     RATELIMIT_ENABLED = os.environ.get("RATELIMIT_ENABLED", "true").lower() == "true"
     DATABASE_PATH = os.environ.get("DATABASE_PATH", "data/planner.db")
     ENABLE_SCREENSHOT_UPLOAD = (
