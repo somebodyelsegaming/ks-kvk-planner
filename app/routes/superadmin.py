@@ -27,7 +27,7 @@ def superadmin():
     secret = request.args.get("secret")
     if secret is not None:
         expected_secret = current_app.config.get("SUPERADMIN_SECRET", "")
-        if hmac.compare_digest(secret, expected_secret):
+        if hmac.compare_digest(secret.encode(), expected_secret.encode()):
             session["is_superadmin"] = True
             range_param = request.args.get("range", "all")
             return redirect(url_for("superadmin.superadmin", range=range_param))

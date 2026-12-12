@@ -24,7 +24,9 @@ def require_admin(f: Callable[..., Any]) -> Callable[..., Any]:
 
         if event is None:
             return "Event not found", 404
-        if not secret or not hmac.compare_digest(event["admin_secret"], secret):
+        if not secret or not hmac.compare_digest(
+            event["admin_secret"].encode(), secret.encode()
+        ):
             return "Forbidden", 403
 
         g.event = event
