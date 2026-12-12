@@ -80,6 +80,7 @@ def create_app() -> Flask:
         current_lang = get_locale()
         return {
             "slot_labels": generate_slot_labels(slot_count),
+            "min_slots": Config.MIN_SLOTS_PER_DAY,
             "enable_screenshot_upload": Config.ENABLE_SCREENSHOT_UPLOAD,
             "ga_measurement_id": Config.GA_MEASUREMENT_ID,
             "t": translate,

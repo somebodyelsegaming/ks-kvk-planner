@@ -30,6 +30,7 @@ from ..constants import (
     MAX_PLAYER_NAME_LENGTH,
     compute_score,
 )
+from ..i18n import translate
 from ..logic import get_ordered_active_days
 from ..services import (
     create_or_replace_submission,
@@ -321,10 +322,9 @@ def submit(event_uid):
     slot_count = event["slot_count"] or DEFAULT_SLOT_COUNT
     for day_type, field_mapping in DAY_FORM_CONFIG.items():
         feasible_slots = clean_slots(request.form.get(f"slots-{day_type}"), slot_count)
-        if not feasible_slots:
-            continue
         if day_type in locked_days:
-            kept_days.append(day_type)
+            if feasible_slots:
+                kept_days.append(day_type)
             continue
 
         raw_data = {
@@ -332,6 +332,16 @@ def submit(event_uid):
             for field, form_field in field_mapping.items()
         }
         score = compute_score(day_type, raw_data)
+        if score > 0 and len(feasible_slots) < Config.MIN_SLOTS_PER_DAY:
+            db.rollback()
+            day = translate(f"day_{day_type}")
+            if Config.MIN_SLOTS_PER_DAY > 1:
+                message = translate(
+                    "player_form_err_min_slots", count=Config.MIN_SLOTS_PER_DAY
+                )
+            else:
+                message = translate("player_form_err_no_slots")
+            return message + day, 400
         if score > 0:
             delete_player_submissions_and_assignments(
                 db, event_uid, player_id, day_type=day_type

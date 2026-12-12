@@ -148,6 +148,8 @@
     "player_form_err_name_required": "Please enter a valid Player Name.",
     "player_form_err_no_resources": "Please enter resource data for at least one event day.",
     "player_form_err_no_slots": "You must select at least one time slot for: ",
+    "player_form_err_min_slots": "Pick at least {count} time slots for: ",
+    "player_form_min_slots_help": "Pick at least {count} time slots. Each day has {total} spots. If more players sign up, the highest scores are placed first, so picking more times gives you a better chance.",
     "player_form_applicants_word": "applicants",
     "player_form_demand_word": "demand",
 

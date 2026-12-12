@@ -148,6 +148,8 @@
     "player_form_err_name_required": "올바른 영주 이름을 입력해 주세요.",
     "player_form_err_no_resources": "최소 하루 이상의 자원 데이터를 입력해 주세요.",
     "player_form_err_no_slots": "다음 일차의 가능 시간대를 최소 1개 이상 선택해야 합니다: ",
+    "player_form_err_min_slots": "시간대를 최소 {count}개 선택하세요: ",
+    "player_form_min_slots_help": "시간대를 최소 {count}개 선택하세요. 하루에 {total}자리가 있습니다. 신청자가 더 많으면 점수가 높은 순서로 먼저 배정되므로, 시간대를 많이 선택할수록 유리합니다.",
     "player_form_applicants_word": "명 신청",
     "player_form_demand_word": "경쟁",
 

@@ -148,6 +148,8 @@
     "player_form_err_name_required": "请输入有效的玩家昵称。",
     "player_form_err_no_resources": "请至少填写一个活动日的资源数据。",
     "player_form_err_no_slots": "请至少为以下活动日选择一个时间段：",
+    "player_form_err_min_slots": "请至少选择 {count} 个时间段：",
+    "player_form_min_slots_help": "请至少选择 {count} 个时间段。每天有 {total} 个名额。如果报名人数超过名额，积分高的玩家优先安排，所以多选时间段机会更大。",
     "player_form_applicants_word": "人申请",
     "player_form_demand_word": "热度",
 

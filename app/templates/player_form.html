@@ -252,6 +252,9 @@
                                 <input type="number" name="tempered_truegold" id="tempered_truegold" min="0" class="mt-1 block w-full bg-kvk-gray-700 border-kvk-gray-700 rounded-md text-gray-200">
                             </div>
                         </div>
+                        {% if min_slots > 1 %}
+                        <p class="text-xs text-gray-300 mb-2">{{ t('player_form_min_slots_help', count=min_slots, total=slot_labels|length) }} <span id="slot-count-construction" class="font-bold text-red-400" dir="ltr" translate="no">0 / {{ min_slots }}</span></p>
+                        {% endif %}
                         <div id="slot-grid-construction" class="grid grid-cols-7 gap-1 mb-4" data-day="construction" dir="ltr" translate="no">
                             {% for i in range(slot_labels|length) %}
                                 {% set count = slot_density.get('construction', [])[i] if slot_density and 'construction' in slot_density and i < slot_density['construction']|length else 0 %}
@@ -299,6 +302,9 @@
                                 <input type="number" name="truegold_dust" id="truegold_dust" min="0" class="mt-1 block w-full bg-kvk-gray-700 border-kvk-gray-700 rounded-md text-gray-200">
                             </div>
                         </div>
+                        {% if min_slots > 1 %}
+                        <p class="text-xs text-gray-300 mb-2">{{ t('player_form_min_slots_help', count=min_slots, total=slot_labels|length) }} <span id="slot-count-research" class="font-bold text-red-400" dir="ltr" translate="no">0 / {{ min_slots }}</span></p>
+                        {% endif %}
                         <div id="slot-grid-research" class="grid grid-cols-7 gap-1 mb-4" data-day="research" dir="ltr" translate="no">
                             {% for i in range(slot_labels|length) %}
                                 {% set count = slot_density.get('research', [])[i] if slot_density and 'research' in slot_density and i < slot_density['research']|length else 0 %}
@@ -340,6 +346,9 @@
                             </div>
                             <input type="hidden" name="speedups-training" id="speedups-training" value="0">
                         </div>
+                        {% if min_slots > 1 %}
+                        <p class="text-xs text-gray-300 mb-2">{{ t('player_form_min_slots_help', count=min_slots, total=slot_labels|length) }} <span id="slot-count-training" class="font-bold text-red-400" dir="ltr" translate="no">0 / {{ min_slots }}</span></p>
+                        {% endif %}
                         <div id="slot-grid-training" class="grid grid-cols-7 gap-1 mb-4" data-day="training" dir="ltr" translate="no">
                             {% for i in range(slot_labels|length) %}
                                 {% set count = slot_density.get('training', [])[i] if slot_density and 'training' in slot_density and i < slot_density['training']|length else 0 %}
@@ -384,7 +393,8 @@
             errIdNumeric: {{ t('player_form_err_id_numeric')|tojson }},
             errNameRequired: {{ t('player_form_err_name_required')|tojson }},
             errNoResources: {{ t('player_form_err_no_resources')|tojson }},
-            errNoSlots: {{ t('player_form_err_no_slots')|tojson }},
+            minSlots: {{ min_slots }},
+            errNoSlots: {{ (t('player_form_err_min_slots', count=min_slots) if min_slots > 1 else t('player_form_err_no_slots'))|tojson }},
             dayConstruction: {{ t('day_construction')|tojson }},
             dayTraining: {{ t('day_training')|tojson }},
             dayResearch: {{ t('day_research')|tojson }},
@@ -578,6 +588,14 @@
                         selectedSlots.push(parseInt(slot.dataset.index));
                     });
                     slotsInput.value = JSON.stringify(selectedSlots);
+
+                    const counter = document.getElementById(`slot-count-${grid.dataset.day}`);
+                    if (counter) {
+                        const enough = selectedSlots.length >= I18N_FORM.minSlots;
+                        counter.textContent = `${selectedSlots.length} / ${I18N_FORM.minSlots}`;
+                        counter.classList.toggle('text-green-400', enough);
+                        counter.classList.toggle('text-red-400', !enough);
+                    }
                 }
                 
                 updateSlotsInput();
@@ -858,7 +876,7 @@
 
                     if (speedups > 0 || gold > 0 || gold2 > 0) {
                         daysAttempted++;
-                        if (slots.length === 0) {
+                        if (slots.length < I18N_FORM.minSlots) {
                             daysInvalid.push(day.name);
                         }
                     }
