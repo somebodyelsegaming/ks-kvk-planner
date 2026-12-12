@@ -21,7 +21,7 @@ from werkzeug.utils import secure_filename
 
 from config import Config
 
-from .. import database, limits
+from .. import database, gates, limits
 from ..constants import (
     DAY_FORM_CONFIG,
     DEFAULT_SLOT_COUNT,
@@ -54,9 +54,8 @@ audit_logger = logging.getLogger("audit")
 
 @public_bp.route("/")
 def index():
-    return render_template(
-        "index.html", needs_passphrase=bool(Config.CREATE_EVENT_KEY), submitted={}
-    )
+    creation = gates.event_creation(database.get_db())
+    return render_template("index.html", creation=creation, submitted={})
 
 
 @public_bp.route("/guide")
@@ -171,7 +170,7 @@ def player_form(event_uid):
     event = get_event_by_uid(db, event_uid)
     if event is None:
         return "Event not found", 404
-    if not event["signups_open"]:
+    if not event["signups_open"] or gates.all_signups(db) == "paused":
         return render_template("signups_closed.html", event=event)
 
     active_days_config = json.loads(event["active_days"])
@@ -214,7 +213,7 @@ def submit(event_uid):
     event = get_event_by_uid(db, event_uid)
     if event is None:
         return "Event not found", 404
-    if not event["signups_open"]:
+    if not event["signups_open"] or gates.all_signups(db) == "paused":
         return render_template("signups_closed.html", event=event), 403
 
     player_id = "".join(request.form.get("player_id", "").split())

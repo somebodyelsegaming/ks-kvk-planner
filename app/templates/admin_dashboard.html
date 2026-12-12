@@ -180,6 +180,7 @@
             <div>
                 <p class="font-bold {% if event.signups_open %}text-green-400{% else %}text-red-400{% endif %}" id="signups-status">{{ t('admin_signups_open' if event.signups_open else 'admin_signups_closed') }}</p>
                 <p class="text-sm text-gray-400">{{ t('admin_signups_open_help' if event.signups_open else 'admin_signups_closed_help') }}</p>
+                {% if event.signups_paused %}<p class="text-sm text-amber-300 font-bold mt-1">{{ t('admin_signups_paused') }}</p>{% endif %}
             </div>
             <form id="signups-form" action="{{ url_for('admin.set_signups', event_uid=event.uid) }}" method="POST">
                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">

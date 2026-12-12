@@ -255,6 +255,11 @@ def init_db():
         "CREATE INDEX IF NOT EXISTS idx_report_comments_report_id ON report_comments(report_id, created_at)"
     )
 
+    # 6. Ensure 'settings' table exists for switches the superadmin can flip
+    cursor.execute(
+        "CREATE TABLE IF NOT EXISTS settings (name TEXT PRIMARY KEY, value TEXT NOT NULL)"
+    )
+
     db.commit()
 
 

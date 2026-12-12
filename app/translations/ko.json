@@ -110,6 +110,7 @@
     "index_passphrase_label": "암호",
     "index_passphrase_help": "이벤트를 운영하는 사람에게만 필요합니다. 시간을 신청하려면 운영진에게 플레이어 링크를 요청하세요.",
     "index_passphrase_error": "암호가 올바르지 않습니다.",
+    "index_creation_closed": "현재 새 이벤트를 만들 수 없습니다. 기존 이벤트 링크는 계속 작동합니다.",
 
     "success_page_title": "이벤트 생성 완료 - KingShot 플래너",
     "success_heading": "이벤트가 성공적으로 생성되었습니다!",
@@ -170,6 +171,7 @@
     "admin_signups_closed_help": "플레이어는 신청하거나 변경할 수 없습니다. 관리자는 계속 플레이어를 추가하고 배정하고 잠글 수 있습니다.",
     "admin_signups_close_btn": "신청 마감",
     "admin_signups_open_btn": "신청 열기",
+    "admin_signups_paused": "현재 사이트 전체에서 신청이 일시 중지되었습니다.",
 
     "pub_schedule_page_title": "확정 일정표 - {event_name}",
     "pub_schedule_subheading": "전체 일정표",

@@ -10,7 +10,7 @@ from flask import Blueprint, jsonify, redirect, render_template, request, url_fo
 import app
 from config import Config
 
-from .. import database, limits
+from .. import database, gates, limits
 from ..constants import MAX_EVENT_NAME_LENGTH, MAX_PLAYER_ID_LENGTH
 from ..i18n import SUPPORTED_LANGUAGES, get_locale, normalize_lang
 from ..limits import limiter
@@ -52,7 +52,12 @@ def proxy_player():
 @api_bp.route("/create", methods=["POST"])
 @limiter.limit(limits.CREATE)
 def create_event():
-    if Config.CREATE_EVENT_KEY and not hmac.compare_digest(
+    creation = gates.event_creation(database.get_db())
+    if creation == "closed":
+        audit_logger.warning("CREATE DENIED: event creation is closed")
+        return render_template("index.html", creation=creation, submitted={}), 403
+
+    if creation == "passphrase" and not hmac.compare_digest(
         request.form.get("create_key", "").strip().encode(),
         Config.CREATE_EVENT_KEY.strip().encode(),
     ):
@@ -61,7 +66,7 @@ def create_event():
         return (
             render_template(
                 "index.html",
-                needs_passphrase=True,
+                creation=creation,
                 passphrase_error=True,
                 submitted=request.form,
             ),

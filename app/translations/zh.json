@@ -110,6 +110,7 @@
     "index_passphrase_label": "口令",
     "index_passphrase_help": "只有活动组织者需要填写。如需报名时间段，请向管理人员索取玩家链接。",
     "index_passphrase_error": "口令不正确。",
+    "index_creation_closed": "目前已停止创建新活动。现有活动的链接仍可使用。",
 
     "success_page_title": "活动已创建 - KingShot 规划器",
     "success_heading": "活动创建成功！",
@@ -170,6 +171,7 @@
     "admin_signups_closed_help": "玩家无法报名或修改。你仍可添加玩家、分配和锁定。",
     "admin_signups_close_btn": "关闭报名",
     "admin_signups_open_btn": "开放报名",
+    "admin_signups_paused": "目前整个网站的报名已暂停。",
 
     "pub_schedule_page_title": "最终排班表 - {event_name}",
     "pub_schedule_subheading": "公开排班表",

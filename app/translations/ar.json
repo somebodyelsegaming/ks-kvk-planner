@@ -110,6 +110,7 @@
     "index_passphrase_label": "عبارة المرور",
     "index_passphrase_help": "يحتاجها منظمو الأحداث فقط. للتسجيل في موعد، اطلب رابط اللاعبين من القادة.",
     "index_passphrase_error": "عبارة المرور غير صحيحة.",
+    "index_creation_closed": "إنشاء فعاليات جديدة متوقف حاليًا. روابط الفعاليات الحالية لا تزال تعمل.",
 
     "success_page_title": "تم إنشاء الحدث - مخطط KingShot",
     "success_heading": "تم إنشاء الحدث بنجاح!",
@@ -170,6 +171,7 @@
     "admin_signups_closed_help": "لا يمكن للاعبين التسجيل أو تغيير أي شيء. لا يزال بإمكانك إضافة اللاعبين والتعيين والقفل.",
     "admin_signups_close_btn": "إغلاق التسجيل",
     "admin_signups_open_btn": "فتح التسجيل",
+    "admin_signups_paused": "التسجيل متوقف مؤقتًا في الموقع بأكمله حاليًا.",
 
     "pub_schedule_page_title": "الجدول النهائي - {event_name}",
     "pub_schedule_subheading": "الجدول العام",
