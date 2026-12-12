@@ -84,3 +84,22 @@ def test_clean_text(raw, expected):
 
 def test_clean_slots_accepts_a_list():
     assert clean_slots([2, 1], 49) == [1, 2]
+
+
+def test_add_player_follows_the_same_limits(client, app, test_event):
+    def add(player_id):
+        return client.post(
+            f"/admin/{test_event['uid']}/add_player",
+            data={
+                "secret": test_event["admin_secret"],
+                "player_id": player_id,
+                "player_name": "N" * 100,
+                "alliance_name": "A" * 100,
+                "days": "training",
+            },
+        )
+
+    add("1" * 16)
+    assert _rows(app) == []
+    add("123")
+    assert _rows(app)[0][:2] == ("N" * 32, "A" * 9)

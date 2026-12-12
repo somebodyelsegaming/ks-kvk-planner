@@ -154,13 +154,13 @@
                 <p class="text-sm text-gray-400">{{ t('admin_add_player_help') }}</p>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <label class="block text-sm text-gray-300">{{ t('player_form_id_label') }} <span data-lookup-status class="ml-2 text-xs text-gray-400" aria-live="polite"></span>
-                        <input type="text" inputmode="numeric" name="player_id" required onchange="lookupNewPlayer(this.form)" class="mt-1 block w-full bg-kvk-gray-700 border-kvk-gray-700 rounded-md text-gray-200">
+                        <input type="text" inputmode="numeric" name="player_id" maxlength="20" required onchange="lookupNewPlayer(this.form)" class="mt-1 block w-full bg-kvk-gray-700 border-kvk-gray-700 rounded-md text-gray-200">
                     </label>
                     <label class="block text-sm text-gray-300">{{ t('player_form_name_label') }}
-                        <input type="text" name="player_name" required class="mt-1 block w-full bg-kvk-gray-700 border-kvk-gray-700 rounded-md text-gray-200">
+                        <input type="text" name="player_name" maxlength="32" required class="mt-1 block w-full bg-kvk-gray-700 border-kvk-gray-700 rounded-md text-gray-200">
                     </label>
                     <label class="block text-sm text-gray-300">{{ t('player_form_alliance_label') }}
-                        <input type="text" name="alliance_name" class="mt-1 block w-full bg-kvk-gray-700 border-kvk-gray-700 rounded-md text-gray-200">
+                        <input type="text" name="alliance_name" maxlength="9" class="mt-1 block w-full bg-kvk-gray-700 border-kvk-gray-700 rounded-md text-gray-200">
                     </label>
                 </div>
                 <div class="flex flex-wrap items-center gap-4">

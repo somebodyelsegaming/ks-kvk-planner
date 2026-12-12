@@ -27,6 +27,7 @@ from ..auth import require_admin
 from ..constants import (
     DAY_FORM_CONFIG,
     MAX_ALLIANCE_LENGTH,
+    MAX_PLAYER_ID_LENGTH,
     MAX_PLAYER_NAME_LENGTH,
     compute_score,
 )
@@ -315,13 +316,13 @@ def add_player(event_uid):
         )
 
     player_id = "".join(request.form.get("player_id", "").split())
-    player_name = request.form.get("player_name", "").strip()
-    alliance_name = request.form.get("alliance_name", "").strip()
+    player_name = clean_text(request.form.get("player_name"), MAX_PLAYER_NAME_LENGTH)
+    alliance_name = clean_text(request.form.get("alliance_name"), MAX_ALLIANCE_LENGTH)
     avatar_url = validate_safe_url(request.form.get("avatar_url"))
     active_days = get_ordered_active_days(g.event["active_days"])
     days = [day for day in active_days if day in request.form.getlist("days")]
 
-    if not player_id.isdecimal():
+    if not player_id.isdecimal() or len(player_id) > MAX_PLAYER_ID_LENGTH:
         return back(translate("player_form_err_id_numeric"), "error")
     player_id = "".join(str(int(ch)) for ch in player_id)
     if not player_name:
