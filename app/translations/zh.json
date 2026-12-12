@@ -107,6 +107,9 @@
     "index_slots_48": "48 个时段（整点/半点）",
     "index_slots_49": "49 个时段（含 -15 分钟偏移）",
     "index_create_btn": "创建活动",
+    "index_passphrase_label": "口令",
+    "index_passphrase_help": "只有活动组织者需要填写。如需报名时间段，请向管理人员索取玩家链接。",
+    "index_passphrase_error": "口令不正确。",
 
     "success_page_title": "活动已创建 - KingShot 规划器",
     "success_heading": "活动创建成功！",

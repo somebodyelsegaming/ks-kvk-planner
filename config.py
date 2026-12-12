@@ -10,6 +10,8 @@ class Config:
     SUPERADMIN_SECRET = os.environ.get(
         "SUPERADMIN_SECRET", "dev-superadmin-secret-change-me"
     )
+    # Passphrase needed to create an event. Blank leaves creation open to anyone.
+    CREATE_EVENT_KEY = os.environ.get("CREATE_EVENT_KEY", "")
     DATABASE_PATH = os.environ.get("DATABASE_PATH", "data/planner.db")
     ENABLE_SCREENSHOT_UPLOAD = (
         os.environ.get("ENABLE_SCREENSHOT_UPLOAD", "false").lower() == "true"

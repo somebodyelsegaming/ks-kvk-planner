@@ -107,6 +107,9 @@
     "index_slots_48": "48 فترة (على رأس الساعة / نصف الساعة)",
     "index_slots_49": "49 فترة (يتضمن إزاحة -15 دقيقة)",
     "index_create_btn": "إنشاء الحدث",
+    "index_passphrase_label": "عبارة المرور",
+    "index_passphrase_help": "يحتاجها منظمو الأحداث فقط. للتسجيل في موعد، اطلب رابط اللاعبين من القادة.",
+    "index_passphrase_error": "عبارة المرور غير صحيحة.",
 
     "success_page_title": "تم إنشاء الحدث - مخطط KingShot",
     "success_heading": "تم إنشاء الحدث بنجاح!",

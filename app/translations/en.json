@@ -107,6 +107,9 @@
     "index_slots_48": "48 Slots (On the hour/half-hour)",
     "index_slots_49": "49 Slots (Includes -15m offset)",
     "index_create_btn": "Create Event",
+    "index_passphrase_label": "Passphrase",
+    "index_passphrase_help": "Only people who run events need this. To sign up for a time, ask your leaders for the player link.",
+    "index_passphrase_error": "That passphrase is not correct.",
 
     "success_page_title": "Event Created - KingShot Planner",
     "success_heading": "Event Created Successfully!",
