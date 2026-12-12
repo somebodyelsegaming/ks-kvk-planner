@@ -148,6 +148,8 @@
     "player_form_err_name_required": "Lütfen geçerli bir Oyuncu Adı girin.",
     "player_form_err_no_resources": "Lütfen en az bir etkinlik günü için kaynak verisi girin.",
     "player_form_err_no_slots": "Şu gün için en az bir saat dilimi seçmelisiniz: ",
+    "player_form_err_min_slots": "En az {count} saat dilimi seçin: ",
+    "player_form_min_slots_help": "En az {count} saat dilimi seçin. Her günde {total} yer var. Daha fazla oyuncu kaydolursa önce en yüksek puanlılar yerleştirilir; daha çok saat seçmek şansınızı artırır.",
     "player_form_applicants_word": "başvuru",
     "player_form_demand_word": "talep",
 

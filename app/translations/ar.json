@@ -148,6 +148,8 @@
     "player_form_err_name_required": "يرجى إدخال اسم لاعب صحيح.",
     "player_form_err_no_resources": "يرجى إدخال بيانات الموارد ليوم واحد على الأقل من أيام الحدث.",
     "player_form_err_no_slots": "يجب اختيار فترة زمنية واحدة على الأقل للأيام التالية: ",
+    "player_form_err_min_slots": "اختر {count} فترات زمنية على الأقل لـ: ",
+    "player_form_min_slots_help": "اختر {count} فترات زمنية على الأقل. يحتوي كل يوم على {total} موعداً. إذا سجّل عدد أكبر من اللاعبين، تُمنح المواعيد أولاً لأصحاب النقاط الأعلى، لذا فإن اختيار فترات أكثر يزيد فرصتك.",
     "player_form_applicants_word": "متقدمين",
     "player_form_demand_word": "طلب",
 

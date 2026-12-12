@@ -14,6 +14,8 @@ class Config:
     ENABLE_SCREENSHOT_UPLOAD = (
         os.environ.get("ENABLE_SCREENSHOT_UPLOAD", "false").lower() == "true"
     )
+    # Fewest time slots a player must pick for each day they sign up for
+    MIN_SLOTS_PER_DAY = max(1, min(int(os.environ.get("MIN_SLOTS_PER_DAY", "1")), 48))
     GA_MEASUREMENT_ID = os.environ.get("GA_MEASUREMENT_ID")
     EXTERNAL_API_SECRET = os.environ.get("EXTERNAL_API_SECRET")
     MIGHTPULSE_API_KEY = os.environ.get("MIGHTPULSE_API_KEY")
