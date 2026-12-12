@@ -6,6 +6,7 @@ import io
 import json
 import logging
 import os
+import re
 
 from flask import (
     Blueprint,
@@ -867,7 +868,10 @@ def view_logs(event_uid):
     with open(log_path, "r", encoding="utf-8") as f:
         all_lines = f.readlines()
         # Filter lines specifically for this event_uid to enforce tenant isolation
-        matching_lines = [line for line in all_lines if event_uid in line][-1000:]
+        # Every entry names its event as "event <uid>". Matching the bare uid let a
+        # custom code such as "SUBMISSION" read other events' entries.
+        entry = re.compile(rf"\bevent {re.escape(event_uid)}(?![\w-])")
+        matching_lines = [line for line in all_lines if entry.search(line)][-1000:]
         content = "".join(matching_lines)
 
     return Response(content, mimetype="text/plain")
