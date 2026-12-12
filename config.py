@@ -17,6 +17,9 @@ class Config:
     TRUST_PROXY_HEADERS = (
         os.environ.get("TRUST_PROXY_HEADERS", "false").lower() == "true"
     )
+    # Per-visitor limits on public routes. Behind a proxy, also set
+    # TRUST_PROXY_HEADERS, or every visitor shares one limit.
+    RATELIMIT_ENABLED = os.environ.get("RATELIMIT_ENABLED", "true").lower() == "true"
     DATABASE_PATH = os.environ.get("DATABASE_PATH", "data/planner.db")
     ENABLE_SCREENSHOT_UPLOAD = (
         os.environ.get("ENABLE_SCREENSHOT_UPLOAD", "false").lower() == "true"

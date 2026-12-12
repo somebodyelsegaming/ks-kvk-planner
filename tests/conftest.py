@@ -4,6 +4,7 @@ import tempfile
 import pytest
 
 from app import create_app, database, services
+from app.limits import limiter
 from config import Config
 
 
@@ -11,6 +12,8 @@ from config import Config
 def setup_test_config(monkeypatch):
     monkeypatch.setattr(Config, "MIGHTPULSE_API_KEY", "test-mock-api-key")
     services.clear_player_cache()
+    monkeypatch.setattr(Config, "RATELIMIT_ENABLED", False)
+    monkeypatch.setattr(limiter, "enabled", False)
 
 
 @pytest.fixture

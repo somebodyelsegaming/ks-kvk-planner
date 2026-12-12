@@ -21,6 +21,7 @@ from .i18n import (
     get_text_dir,
     translate,
 )
+from .limits import limiter
 from .logic import generate_slot_labels
 from .routes import admin_bp, api_bp, public_bp, superadmin_bp
 from .services import fetch_player_info
@@ -36,6 +37,7 @@ def create_app() -> Flask:
     if Config.TRUST_PROXY_HEADERS:
         app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1)
     CSRFProtect(app)
+    limiter.init_app(app)
     database.init_app(app)
 
     # Setup Audit Logging

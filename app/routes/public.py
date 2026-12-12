@@ -21,7 +21,7 @@ from werkzeug.utils import secure_filename
 
 from config import Config
 
-from .. import database
+from .. import database, limits
 from ..constants import (
     DAY_FORM_CONFIG,
     DEFAULT_SLOT_COUNT,
@@ -31,6 +31,7 @@ from ..constants import (
     compute_score,
 )
 from ..i18n import translate
+from ..limits import limiter
 from ..logic import get_ordered_active_days
 from ..services import (
     create_or_replace_submission,
@@ -205,6 +206,7 @@ def player_form(event_uid):
 
 
 @public_bp.route("/event/<event_uid>/submit", methods=["POST"])
+@limiter.limit(limits.SUBMIT)
 def submit(event_uid):
     db = database.get_db()
     event = get_event_by_uid(db, event_uid)
@@ -466,6 +468,7 @@ def report_thread(token: str):
 
 
 @public_bp.route("/report/<token>/comment", methods=["POST"])
+@limiter.limit(limits.FEEDBACK)
 def add_report_comment(token: str):
     """Post a follow-up message or admin update to a report thread."""
     db = database.get_db()

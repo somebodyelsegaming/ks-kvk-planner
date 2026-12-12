@@ -11,4 +11,4 @@ RUN mkdir -p /app/data /app/logs /app/app/static/uploads && \
 ENV DATABASE_PATH=/app/data/planner.db
 EXPOSE 5000
 ENTRYPOINT ["/app/scripts/entrypoint.sh"]
-CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "4", "--timeout", "120", "app:app"]
+CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "4", "--threads", "4", "--timeout", "120", "app:app"]
