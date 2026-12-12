@@ -10,6 +10,11 @@ class Config:
     SUPERADMIN_SECRET = os.environ.get(
         "SUPERADMIN_SECRET", "dev-superadmin-secret-change-me"
     )
+    # Set to true only when a reverse proxy (Railway, Nginx, Caddy) sits in front.
+    # Without one, visitors could fake their address with these headers.
+    TRUST_PROXY_HEADERS = (
+        os.environ.get("TRUST_PROXY_HEADERS", "false").lower() == "true"
+    )
     DATABASE_PATH = os.environ.get("DATABASE_PATH", "data/planner.db")
     ENABLE_SCREENSHOT_UPLOAD = (
         os.environ.get("ENABLE_SCREENSHOT_UPLOAD", "false").lower() == "true"
