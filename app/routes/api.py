@@ -15,7 +15,7 @@ from ..constants import MAX_EVENT_NAME_LENGTH, MAX_PLAYER_ID_LENGTH
 from ..i18n import SUPPORTED_LANGUAGES, get_locale, normalize_lang
 from ..limits import limiter
 from ..logic import generate_short_uid, validate_custom_slug
-from ..utils import clean_text
+from ..utils import clean_multiline_text, clean_text
 
 api_bp = Blueprint("api", __name__)
 audit_logger = logging.getLogger("audit")
@@ -158,7 +158,7 @@ def submit_translation_report():
     """Record a user-submitted bug report, feature request, or translation issue."""
     data = request.get_json(silent=True) if request.is_json else request.form
 
-    if not data:
+    if not data or not isinstance(data, dict):
         return jsonify({"error": "Missing payload"}), 400
 
     raw_type = str(data.get("report_type") or "translation").strip().lower()
@@ -171,14 +171,14 @@ def submit_translation_report():
     if lang not in SUPPORTED_LANGUAGES:
         lang = "en"
 
-    original_text = str(data.get("original_text") or data.get("title") or "").strip()[
-        :500
-    ]
-    suggested_text = str(
-        data.get("suggested_text") or data.get("description") or ""
-    ).strip()[:1000]
-    context_notes = str(data.get("context_notes") or "").strip()[:1000]
-    page_url = str(data.get("page_url") or request.referrer or "").strip()[:500]
+    original_text = clean_multiline_text(
+        data.get("original_text") or data.get("title"), 500
+    )
+    suggested_text = clean_multiline_text(
+        data.get("suggested_text") or data.get("description"), 1000
+    )
+    context_notes = clean_multiline_text(data.get("context_notes"), 1000)
+    page_url = clean_text(data.get("page_url") or request.referrer, 500)
 
     if not original_text or not suggested_text:
         return (

@@ -102,6 +102,15 @@ def clean_text(raw: Any, max_length: int) -> str:
     return text[:max_length].strip()
 
 
+def clean_multiline_text(raw: Any, max_length: int) -> str:
+    """Like clean_text, but keeps line breaks, for longer messages."""
+    if raw is None:
+        return ""
+    lines = str(raw).replace("\r\n", "\n").replace("\r", "\n").split("\n")
+    text = "\n".join(clean_text(line, max_length) for line in lines).strip()
+    return text[:max_length].strip()
+
+
 def clean_slots(raw: Any, slot_count: int) -> list[int]:
     """Parse submitted time slots into a sorted list of unique, valid indexes."""
     try:
