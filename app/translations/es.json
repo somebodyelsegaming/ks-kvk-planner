@@ -110,6 +110,7 @@
     "index_passphrase_label": "Contraseña",
     "index_passphrase_help": "Solo la necesitan quienes organizan eventos. Para apuntarte a un horario, pide a tus líderes el enlace de jugador.",
     "index_passphrase_error": "La contraseña no es correcta.",
+    "index_creation_closed": "La creación de eventos está desactivada en este momento. Los enlaces a eventos existentes siguen funcionando.",
 
     "success_page_title": "Evento Creado - Planificador KingShot",
     "success_heading": "¡Evento creado con éxito!",
@@ -167,6 +168,7 @@
     "admin_signups_closed_help": "Los jugadores no pueden inscribirse ni cambiar nada. Tú aún puedes añadir jugadores, asignar y bloquear.",
     "admin_signups_close_btn": "Cerrar inscripciones",
     "admin_signups_open_btn": "Abrir inscripciones",
+    "admin_signups_paused": "Las inscripciones están en pausa en todo el sitio en este momento.",
 
     "pub_schedule_page_title": "Horario Finalizado - {event_name}",
     "pub_schedule_subheading": "Horario Público",

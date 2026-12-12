@@ -21,7 +21,7 @@ from flask import (
 
 import app
 
-from .. import database, logic, services
+from .. import database, gates, logic, services
 from ..auth import require_admin
 from ..constants import compute_score
 from ..logic import (
@@ -59,6 +59,7 @@ def admin_dashboard(event_uid):
         "active_days": active_days_config,
         "server_id": event["server_id"],
         "signups_open": event["signups_open"],
+        "signups_paused": gates.all_signups(db) == "paused",
     }
 
     # 1. Group submissions by day_type

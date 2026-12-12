@@ -50,6 +50,9 @@
 
         <div class="bg-kvk-gray-800 p-6 rounded-xl shadow-lg border border-kvk-gray-700">
             <h2 class="text-2xl font-bold text-gray-100 mb-4">{{ t('index_create_title') }}</h2>
+            {% if creation == 'closed' %}
+            <p class="text-gray-300">{{ t('index_creation_closed') }}</p>
+            {% else %}
             <form action="/create" method="POST">
                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <div class="mb-6">
@@ -122,7 +125,7 @@
                     </div>
                 </div>
 
-                {% if needs_passphrase %}
+                {% if creation == 'passphrase' %}
                 <div class="mb-6">
                     <label for="create_key" class="block text-sm font-medium text-gray-300 mb-1">{{ t('index_passphrase_label') }}</label>
                     <input type="password" name="create_key" id="create_key" required maxlength="200" autocomplete="off" {% if passphrase_error %}autofocus{% endif %} class="mt-1 block w-full bg-kvk-gray-700 border-kvk-gray-700 rounded-md shadow-sm text-gray-200 focus:border-kvk-gold focus:ring focus:ring-kvk-gold focus:ring-opacity-50">
@@ -133,6 +136,7 @@
 
                 <button type="submit" class="w-full bg-kvk-gold text-kvk-gray-900 font-bold py-3 px-4 rounded-md hover:bg-amber-500 transition duration-300">{{ t('index_create_btn') }}</button>
             </form>
+            {% endif %}
         </div>
 
         <footer class="mt-12 pb-8 text-center">

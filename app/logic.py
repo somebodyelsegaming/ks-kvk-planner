@@ -247,14 +247,14 @@ def get_superadmin_metrics(
 
     if valid_range in time_filters:
         query = (
-            "SELECT uid, name, active_days, admin_secret, slot_count, server_id, created_at "
+            "SELECT uid, name, active_days, admin_secret, slot_count, server_id, signups_open, created_at "
             "FROM events WHERE created_at >= datetime('now', ?) "
             "ORDER BY created_at DESC"
         )
         cur = db.execute(query, (time_filters[valid_range],))
     else:
         query = (
-            "SELECT uid, name, active_days, admin_secret, slot_count, server_id, created_at "
+            "SELECT uid, name, active_days, admin_secret, slot_count, server_id, signups_open, created_at "
             "FROM events ORDER BY created_at DESC"
         )
         cur = db.execute(query)
@@ -386,6 +386,7 @@ def get_superadmin_metrics(
             "uid": uid,
             "name": name,
             "server_id": e.get("server_id"),
+            "signups_open": bool(e["signups_open"]),
             "created_at": created_at,
             "active_days": active_days_list,
             "slot_count": sc,

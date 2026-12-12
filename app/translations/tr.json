@@ -110,6 +110,7 @@
     "index_passphrase_label": "Parola",
     "index_passphrase_help": "Yalnızca etkinlik düzenleyenler için gereklidir. Bir saate kaydolmak için liderlerinizden oyuncu bağlantısını isteyin.",
     "index_passphrase_error": "Parola doğru değil.",
+    "index_creation_closed": "Yeni etkinlik oluşturma şu anda kapalı. Mevcut etkinliklerin bağlantıları çalışmaya devam ediyor.",
 
     "success_page_title": "Etkinlik Oluşturuldu - KingShot Planlayıcı",
     "success_heading": "Etkinlik Başarıyla Oluşturuldu!",
@@ -167,6 +168,7 @@
     "admin_signups_closed_help": "Oyuncular kaydolamaz veya değişiklik yapamaz. Sen yine de oyuncu ekleyebilir, atayabilir ve kilitleyebilirsin.",
     "admin_signups_close_btn": "Kayıtları kapat",
     "admin_signups_open_btn": "Kayıtları aç",
+    "admin_signups_paused": "Kayıtlar şu anda tüm sitede duraklatıldı.",
 
     "pub_schedule_page_title": "Kesinleşmiş Takvim - {event_name}",
     "pub_schedule_subheading": "Genel Takvim",

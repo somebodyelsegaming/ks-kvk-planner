@@ -110,6 +110,7 @@
     "index_passphrase_label": "Senha",
     "index_passphrase_help": "Só quem organiza eventos precisa dela. Para se inscrever em um horário, peça aos seus líderes o link do jogador.",
     "index_passphrase_error": "A senha não está correta.",
+    "index_creation_closed": "A criação de eventos está desativada no momento. Os links dos eventos existentes continuam funcionando.",
 
     "success_page_title": "Evento Criado - Planejador KingShot",
     "success_heading": "Evento Criado com Sucesso!",
@@ -167,6 +168,7 @@
     "admin_signups_closed_help": "Os jogadores não podem se inscrever nem mudar nada. Você ainda pode adicionar jogadores, atribuir e bloquear.",
     "admin_signups_close_btn": "Encerrar inscrições",
     "admin_signups_open_btn": "Abrir inscrições",
+    "admin_signups_paused": "As inscrições estão pausadas em todo o site no momento.",
 
     "pub_schedule_page_title": "Cronograma Final - {event_name}",
     "pub_schedule_subheading": "Cronograma Público",

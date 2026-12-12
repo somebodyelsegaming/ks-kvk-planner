@@ -73,6 +73,31 @@
     </header>
 
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+        <!-- Site switches -->
+        {% macro gate_button(name, value, label, current) %}
+        <form action="{{ url_for('superadmin.set_gate', name=name, range=current_range) }}" method="POST" class="inline">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="value" value="{{ value }}">
+            <button type="submit" {% if value == current or (value == 'passphrase' and not has_passphrase) %}disabled{% endif %}
+                    class="px-3 py-1.5 rounded-lg text-xs font-semibold {% if value == current %}bg-kvk-gold text-kvk-gray-900{% else %}bg-kvk-gray-900 text-gray-200 border border-kvk-gray-600 hover:border-kvk-gold disabled:opacity-40{% endif %}">{{ label }}</button>
+        </form>
+        {% endmacro %}
+        <section aria-label="Site switches" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div id="gate-creation" class="bg-kvk-gray-800 border border-kvk-gray-700 rounded-xl p-5 shadow-lg">
+                <h2 class="font-bold text-gray-100">Who can create events</h2>
+                <p class="text-xs text-gray-400 mt-1 mb-3">Events that already exist keep working whatever you pick.{% if not has_passphrase %} To use a passphrase, set CREATE_EVENT_KEY on the server.{% endif %}</p>
+                {{ gate_button('event_creation', 'open', 'Anyone', event_creation) }}
+                {{ gate_button('event_creation', 'passphrase', 'Passphrase', event_creation) }}
+                {{ gate_button('event_creation', 'closed', 'Nobody', event_creation) }}
+            </div>
+            <div id="gate-signups" class="bg-kvk-gray-800 border {% if all_signups == 'paused' %}border-red-500{% else %}border-kvk-gray-700{% endif %} rounded-xl p-5 shadow-lg">
+                <h2 class="font-bold text-gray-100">Signups on every event</h2>
+                <p class="text-xs text-gray-400 mt-1 mb-3">Pausing stops all player signups at once. Schedules and event admins keep working.</p>
+                {{ gate_button('all_signups', 'open', 'Running', all_signups) }}
+                {{ gate_button('all_signups', 'paused', 'Paused', all_signups) }}
+            </div>
+        </section>
+
         <!-- 1. Overview KPI Cards (Grid of 4) -->
         <section aria-label="Global Key Performance Indicators">
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
@@ -461,6 +486,11 @@
                                 <!-- 3. Submissions -->
                                 <td class="py-3 px-3 text-right font-bold text-gray-200 w-28 whitespace-nowrap">
                                     {{ ev.submission_count }}
+                                    <form action="{{ url_for('superadmin.set_event_signups', event_uid=ev.uid, range=current_range) }}" method="POST" class="mt-1">
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                        <input type="hidden" name="value" value="{{ 'closed' if ev.signups_open else 'open' }}">
+                                        <button type="submit" class="{% if ev.signups_open %}text-green-400{% else %}text-red-400{% endif %} bg-kvk-gray-900 hover:bg-kvk-gray-700 px-2 py-0.5 rounded-lg text-[11px] font-medium border border-kvk-gray-700" title="{{ 'Close' if ev.signups_open else 'Open' }} signups for this event">{{ 'Signups open' if ev.signups_open else 'Signups closed' }}</button>
+                                    </form>
                                 </td>
 
                                 <!-- 4. Unique Players -->

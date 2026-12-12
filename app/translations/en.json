@@ -110,6 +110,7 @@
     "index_passphrase_label": "Passphrase",
     "index_passphrase_help": "Only people who run events need this. To sign up for a time, ask your leaders for the player link.",
     "index_passphrase_error": "That passphrase is not correct.",
+    "index_creation_closed": "Creating new events is turned off right now. Links to existing events still work.",
 
     "success_page_title": "Event Created - KingShot Planner",
     "success_heading": "Event Created Successfully!",
@@ -167,6 +168,7 @@
     "admin_signups_closed_help": "Players can't sign up or change anything. You can still add players, assign and lock.",
     "admin_signups_close_btn": "Close signups",
     "admin_signups_open_btn": "Open signups",
+    "admin_signups_paused": "Signups are paused on the whole site right now.",
 
     "pub_schedule_page_title": "Finalized Schedule - {event_name}",
     "pub_schedule_subheading": "Public Schedule",

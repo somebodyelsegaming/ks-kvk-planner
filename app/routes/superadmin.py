@@ -1,6 +1,7 @@
 """Superadmin blueprint handling global dashboard metrics, tenant overview, and session authentication."""
 
 import hmac
+import logging
 import sqlite3
 
 from flask import (
@@ -13,11 +14,19 @@ from flask import (
     url_for,
 )
 
-from .. import database
+from config import Config
+
+from .. import database, gates
 from ..auth import require_superadmin
 from ..logic import generate_slot_labels, get_superadmin_metrics
 
 superadmin_bp = Blueprint("superadmin", __name__)
+audit_logger = logging.getLogger("audit")
+
+
+def _dashboard():
+    range_param = request.args.get("range", "all")
+    return redirect(url_for("superadmin.superadmin", range=range_param))
 
 
 @superadmin_bp.route("/superadmin")
@@ -68,6 +77,9 @@ def superadmin():
             slot_labels=slot_labels,
             translation_reports=translation_reports,
             open_reports_count=open_reports_count,
+            event_creation=gates.event_creation(db),
+            all_signups=gates.all_signups(db),
+            has_passphrase=bool(Config.CREATE_EVENT_KEY.strip()),
         )
 
     return "Forbidden", 403
@@ -108,6 +120,37 @@ def delete_translation_report(report_id: int):
     db.commit()
     range_param = request.args.get("range", "all")
     return redirect(url_for("superadmin.superadmin", range=range_param))
+
+
+@superadmin_bp.route("/superadmin/gates/<name>", methods=["POST"])
+@require_superadmin
+def set_gate(name: str):
+    value = request.form.get("value")
+    if value not in gates.CHOICES.get(name, ()):
+        return "Invalid choice", 400
+    if value == "passphrase" and not Config.CREATE_EVENT_KEY.strip():
+        return "Set CREATE_EVENT_KEY on the server first", 400
+    gates.set_gate(database.get_db(), name, value)
+    audit_logger.info(f"SUPERADMIN: {name} set to {value}")
+    return _dashboard()
+
+
+@superadmin_bp.route("/superadmin/events/<event_uid>/signups", methods=["POST"])
+@require_superadmin
+def set_event_signups(event_uid: str):
+    value = request.form.get("value")
+    if value not in ("open", "closed"):
+        return "Invalid choice", 400
+    db = database.get_db()
+    changed = db.execute(
+        "UPDATE events SET signups_open = ? WHERE uid = ?",
+        (value == "open", event_uid),
+    )
+    if not changed.rowcount:
+        return "Event not found", 404
+    db.commit()
+    audit_logger.info(f"SUPERADMIN: Signups set to {value} for event {event_uid}")
+    return _dashboard()
 
 
 @superadmin_bp.route("/superadmin/logout")
