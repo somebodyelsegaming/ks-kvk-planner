@@ -107,6 +107,9 @@
     "index_slots_48": "48 Turnos (En punto / media hora)",
     "index_slots_49": "49 Turnos (Incluye desfase de -15m)",
     "index_create_btn": "Crear Evento",
+    "index_passphrase_label": "Contraseña",
+    "index_passphrase_help": "Solo la necesitan quienes organizan eventos. Para apuntarte a un horario, pide a tus líderes el enlace de jugador.",
+    "index_passphrase_error": "La contraseña no es correcta.",
 
     "success_page_title": "Evento Creado - Planificador KingShot",
     "success_heading": "¡Evento creado con éxito!",

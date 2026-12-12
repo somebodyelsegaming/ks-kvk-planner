@@ -54,18 +54,18 @@
                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <div class="mb-6">
                     <label for="event_name" class="block text-sm font-medium text-gray-300 mb-1">{{ t('index_event_name_label') }}</label>
-                    <input type="text" name="event_name" id="event_name" maxlength="80" class="mt-1 block w-full bg-kvk-gray-700 border-kvk-gray-700 rounded-md shadow-sm text-gray-200 focus:border-kvk-gold focus:ring focus:ring-kvk-gold focus:ring-opacity-50" placeholder="{{ t('index_event_name_placeholder') }}">
+                    <input type="text" name="event_name" id="event_name" maxlength="80" value="{{ submitted.event_name }}" class="mt-1 block w-full bg-kvk-gray-700 border-kvk-gray-700 rounded-md shadow-sm text-gray-200 focus:border-kvk-gold focus:ring focus:ring-kvk-gold focus:ring-opacity-50" placeholder="{{ t('index_event_name_placeholder') }}">
                 </div>
 
                 <div class="mb-6">
                     <label for="server_id" class="block text-sm font-medium text-gray-300 mb-1">{{ t('index_server_id_label') }}</label>
-                    <input type="number" name="server_id" id="server_id" min="1" max="999999" placeholder="{{ t('index_server_id_placeholder') }}" class="mt-1 block w-full bg-kvk-gray-700 border-kvk-gray-700 rounded-md shadow-sm text-gray-200 focus:border-kvk-gold focus:ring focus:ring-kvk-gold focus:ring-opacity-50">
+                    <input type="number" name="server_id" id="server_id" value="{{ submitted.server_id }}" min="1" max="999999" placeholder="{{ t('index_server_id_placeholder') }}" class="mt-1 block w-full bg-kvk-gray-700 border-kvk-gray-700 rounded-md shadow-sm text-gray-200 focus:border-kvk-gold focus:ring focus:ring-kvk-gold focus:ring-opacity-50">
                     <p class="text-xs text-gray-500 mt-1">{{ t('index_server_id_help') }}</p>
                 </div>
 
                 <div class="mb-6">
                     <label for="custom_slug" class="block text-sm font-medium text-gray-300 mb-1">{{ t('index_custom_slug_label') }}</label>
-                    <input type="text" name="custom_slug" id="custom_slug" 
+                    <input type="text" name="custom_slug" id="custom_slug" value="{{ submitted.custom_slug }}" 
                            pattern="[a-zA-Z0-9_-]{3,32}"
                            placeholder="{{ t('index_custom_slug_placeholder') }}" 
                            class="mt-1 block w-full bg-kvk-gray-700 border-kvk-gray-700 rounded-md shadow-sm text-gray-200 focus:border-kvk-gold focus:ring focus:ring-kvk-gold focus:ring-opacity-50">
@@ -77,7 +77,7 @@
                     <div class="flex flex-wrap gap-4">
                         {% for d in [1, 2, 3, 4, 5] %}
                         <label class="inline-flex items-center gap-2">
-                            <input type="radio" name="construction_day" value="{{ d }}" class="form-radio text-kvk-gold focus:ring-kvk-gold bg-kvk-gray-700 border-kvk-gray-700" {% if d == 1 %}checked{% endif %}>
+                            <input type="radio" name="construction_day" value="{{ d }}" class="form-radio text-kvk-gold focus:ring-kvk-gold bg-kvk-gray-700 border-kvk-gray-700" {% if d|string == submitted.get('construction_day', '1') %}checked{% endif %}>
                             <span class="text-gray-300">{{ t('day_num', day=d) }}</span>
                         </label>
                         {% endfor %}
@@ -89,7 +89,7 @@
                     <div class="flex flex-wrap gap-4">
                         {% for d in [1, 2, 3, 4, 5] %}
                         <label class="inline-flex items-center gap-2">
-                            <input type="radio" name="research_day" value="{{ d }}" class="form-radio text-kvk-gold focus:ring-kvk-gold bg-kvk-gray-700 border-kvk-gray-700" {% if d == 2 %}checked{% endif %}>
+                            <input type="radio" name="research_day" value="{{ d }}" class="form-radio text-kvk-gold focus:ring-kvk-gold bg-kvk-gray-700 border-kvk-gray-700" {% if d|string == submitted.get('research_day', '2') %}checked{% endif %}>
                             <span class="text-gray-300">{{ t('day_num', day=d) }}</span>
                         </label>
                         {% endfor %}
@@ -101,7 +101,7 @@
                     <div class="flex flex-wrap gap-4">
                         {% for d in [1, 2, 3, 4, 5] %}
                         <label class="inline-flex items-center gap-2">
-                            <input type="radio" name="training_day" value="{{ d }}" class="form-radio text-kvk-gold focus:ring-kvk-gold bg-kvk-gray-700 border-kvk-gray-700" {% if d == 4 %}checked{% endif %}>
+                            <input type="radio" name="training_day" value="{{ d }}" class="form-radio text-kvk-gold focus:ring-kvk-gold bg-kvk-gray-700 border-kvk-gray-700" {% if d|string == submitted.get('training_day', '4') %}checked{% endif %}>
                             <span class="text-gray-300">{{ t('day_num', day=d) }}</span>
                         </label>
                         {% endfor %}
@@ -112,15 +112,24 @@
                     <label class="block text-sm font-medium text-gray-300 mb-2">{{ t('index_slots_label') }}</label>
                     <div class="flex flex-wrap gap-4">
                         <label class="inline-flex items-center gap-2">
-                            <input type="radio" name="slot_count" value="48" class="form-radio text-kvk-gold focus:ring-kvk-gold bg-kvk-gray-700 border-kvk-gray-700">
+                            <input type="radio" name="slot_count" value="48" class="form-radio text-kvk-gold focus:ring-kvk-gold bg-kvk-gray-700 border-kvk-gray-700" {% if submitted.slot_count == '48' %}checked{% endif %}>
                             <span class="text-gray-300">{{ t('index_slots_48') }}</span>
                         </label>
                         <label class="inline-flex items-center gap-2">
-                            <input type="radio" name="slot_count" value="49" class="form-radio text-kvk-gold focus:ring-kvk-gold bg-kvk-gray-700 border-kvk-gray-700" checked>
+                            <input type="radio" name="slot_count" value="49" class="form-radio text-kvk-gold focus:ring-kvk-gold bg-kvk-gray-700 border-kvk-gray-700" {% if submitted.slot_count != '48' %}checked{% endif %}>
                             <span class="text-gray-300">{{ t('index_slots_49') }}</span>
                         </label>
                     </div>
                 </div>
+
+                {% if needs_passphrase %}
+                <div class="mb-6">
+                    <label for="create_key" class="block text-sm font-medium text-gray-300 mb-1">{{ t('index_passphrase_label') }}</label>
+                    <input type="password" name="create_key" id="create_key" required maxlength="200" autocomplete="off" {% if passphrase_error %}autofocus{% endif %} class="mt-1 block w-full bg-kvk-gray-700 border-kvk-gray-700 rounded-md shadow-sm text-gray-200 focus:border-kvk-gold focus:ring focus:ring-kvk-gold focus:ring-opacity-50">
+                    <p class="text-xs text-gray-500 mt-1">{{ t('index_passphrase_help') }}</p>
+                    {% if passphrase_error %}<p class="text-sm text-red-400 font-bold mt-2" role="alert">{{ t('index_passphrase_error') }}</p>{% endif %}
+                </div>
+                {% endif %}
 
                 <button type="submit" class="w-full bg-kvk-gold text-kvk-gray-900 font-bold py-3 px-4 rounded-md hover:bg-amber-500 transition duration-300">{{ t('index_create_btn') }}</button>
             </form>

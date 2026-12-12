@@ -107,6 +107,9 @@
     "index_slots_48": "48 Saat Dilimi (Tam ve buçuk saatlerde)",
     "index_slots_49": "49 Saat Dilimi (-15dk fark dahil)",
     "index_create_btn": "Etkinlik Oluştur",
+    "index_passphrase_label": "Parola",
+    "index_passphrase_help": "Yalnızca etkinlik düzenleyenler için gereklidir. Bir saate kaydolmak için liderlerinizden oyuncu bağlantısını isteyin.",
+    "index_passphrase_error": "Parola doğru değil.",
 
     "success_page_title": "Etkinlik Oluşturuldu - KingShot Planlayıcı",
     "success_heading": "Etkinlik Başarıyla Oluşturuldu!",

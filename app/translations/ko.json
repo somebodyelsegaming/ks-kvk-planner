@@ -107,6 +107,9 @@
     "index_slots_48": "48개 슬롯 (정각 / 30분 단위)",
     "index_slots_49": "49개 슬롯 (-15분 오프셋 포함)",
     "index_create_btn": "이벤트 생성",
+    "index_passphrase_label": "암호",
+    "index_passphrase_help": "이벤트를 운영하는 사람에게만 필요합니다. 시간을 신청하려면 운영진에게 플레이어 링크를 요청하세요.",
+    "index_passphrase_error": "암호가 올바르지 않습니다.",
 
     "success_page_title": "이벤트 생성 완료 - KingShot 플래너",
     "success_heading": "이벤트가 성공적으로 생성되었습니다!",

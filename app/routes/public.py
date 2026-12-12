@@ -53,7 +53,9 @@ audit_logger = logging.getLogger("audit")
 
 @public_bp.route("/")
 def index():
-    return render_template("index.html")
+    return render_template(
+        "index.html", needs_passphrase=bool(Config.CREATE_EVENT_KEY), submitted={}
+    )
 
 
 @public_bp.route("/guide")
