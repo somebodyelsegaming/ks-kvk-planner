@@ -117,6 +117,10 @@ docker-compose up --build -d
 *   **Access the App:** Open your browser to `http://localhost:12348`.
 *   **Superadmin Console:** Visit `http://localhost:12348/superadmin?secret=<YOUR_SUPERADMIN_SECRET>`.
 
+### Deploy to Railway
+
+To put it online without your own server, follow the [step-by-step Railway guide](https://github.com/somebodyelsegaming/ks-kvk-planner/blob/se/combined/docs/deploy-railway.md).
+
 ---
 
 ## 💾 Maintenance & Backups
