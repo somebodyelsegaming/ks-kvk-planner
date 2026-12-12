@@ -107,6 +107,9 @@
     "index_slots_48": "48 Horários (A cada hora / meia hora)",
     "index_slots_49": "49 Horários (Inclui deslocamento de -15m)",
     "index_create_btn": "Criar Evento",
+    "index_passphrase_label": "Senha",
+    "index_passphrase_help": "Só quem organiza eventos precisa dela. Para se inscrever em um horário, peça aos seus líderes o link do jogador.",
+    "index_passphrase_error": "A senha não está correta.",
 
     "success_page_title": "Evento Criado - Planejador KingShot",
     "success_heading": "Evento Criado com Sucesso!",

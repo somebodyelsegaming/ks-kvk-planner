@@ -1,12 +1,14 @@
 """API blueprint handling event creation and third-party player lookup proxies."""
 
+import hmac
 import json
 import logging
 import secrets
 
-from flask import Blueprint, jsonify, redirect, request, url_for
+from flask import Blueprint, jsonify, redirect, render_template, request, url_for
 
 import app
+from config import Config
 
 from .. import database
 from ..i18n import SUPPORTED_LANGUAGES, get_locale, normalize_lang
@@ -45,6 +47,22 @@ def proxy_player():
 
 @api_bp.route("/create", methods=["POST"])
 def create_event():
+    if Config.CREATE_EVENT_KEY and not hmac.compare_digest(
+        request.form.get("create_key", "").strip().encode(),
+        Config.CREATE_EVENT_KEY.strip().encode(),
+    ):
+        audit_logger.warning("CREATE DENIED: wrong passphrase")
+        # Show the form again with what they typed, so a typo costs nothing else
+        return (
+            render_template(
+                "index.html",
+                needs_passphrase=True,
+                passphrase_error=True,
+                submitted=request.form,
+            ),
+            403,
+        )
+
     event_name = request.form.get("event_name", "").strip()
     if not event_name:
         event_name = "Untitled Event"
