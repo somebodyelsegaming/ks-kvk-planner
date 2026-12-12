@@ -68,6 +68,7 @@ def admin_dashboard(event_uid):
         "name": event["name"],
         "active_days": active_days_config,
         "server_id": event["server_id"],
+        "signups_open": event["signups_open"],
     }
 
     # 1. Group submissions by day_type
@@ -741,6 +742,26 @@ def confirm(event_uid):
 
     return redirect(
         url_for("admin.admin_dashboard", event_uid=event_uid, secret=secret)
+    )
+
+
+@admin_bp.route("/<event_uid>/signups", methods=["POST"])
+@require_admin
+def set_signups(event_uid):
+    """Open or close the player form. Admins can still make changes either way."""
+    choice = request.form.get("signups")
+    if choice not in ("open", "closed"):
+        return "Invalid choice", 400
+
+    db = database.get_db()
+    db.execute(
+        "UPDATE events SET signups_open = ? WHERE uid = ?",
+        (choice == "open", event_uid),
+    )
+    db.commit()
+    audit_logger.info(f"ADMIN: Signups set to {choice} for event {event_uid}")
+    return redirect(
+        url_for("admin.admin_dashboard", event_uid=event_uid, secret=g.admin_secret)
     )
 
 

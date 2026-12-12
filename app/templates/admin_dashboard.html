@@ -175,6 +175,20 @@
             </form>
         </div>
 
+        <!-- Signups switch -->
+        <div class="bg-kvk-gray-800 border border-kvk-gray-700 p-4 rounded-xl shadow-md mb-6 flex flex-wrap items-center justify-between gap-4">
+            <div>
+                <p class="font-bold {% if event.signups_open %}text-green-400{% else %}text-red-400{% endif %}" id="signups-status">{{ t('admin_signups_open' if event.signups_open else 'admin_signups_closed') }}</p>
+                <p class="text-sm text-gray-400">{{ t('admin_signups_open_help' if event.signups_open else 'admin_signups_closed_help') }}</p>
+            </div>
+            <form id="signups-form" action="{{ url_for('admin.set_signups', event_uid=event.uid) }}" method="POST">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="secret" value="{{ secret }}">
+                <input type="hidden" name="signups" value="{{ 'closed' if event.signups_open else 'open' }}">
+                <button type="submit" class="{% if event.signups_open %}bg-red-600 hover:bg-red-700{% else %}bg-green-600 hover:bg-green-700{% endif %} text-white font-bold py-2 px-4 rounded-md transition duration-300">{{ t('admin_signups_close_btn' if event.signups_open else 'admin_signups_open_btn') }}</button>
+            </form>
+        </div>
+
         <!-- Tab Buttons -->
         <div class="mb-4 border-b border-kvk-gray-700">
             <nav class="-mb-px flex gap-8" aria-label="Tabs">
