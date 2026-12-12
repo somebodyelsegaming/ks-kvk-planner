@@ -23,13 +23,18 @@ import app
 
 from .. import database, logic, services
 from ..auth import require_admin
-from ..constants import compute_score
+from ..constants import (
+    MAX_ALLIANCE_LENGTH,
+    MAX_PLAYER_NAME_LENGTH,
+    compute_score,
+)
 from ..logic import (
     compute_event_insights,
     generate_slot_labels,
     get_ordered_active_days,
 )
 from ..utils import (
+    clean_text,
     format_minutes,
     parse_backpack_urls,
     parse_json_dict,
@@ -532,11 +537,11 @@ def import_submissions(event_uid):
                 sub_id,
                 event_uid,
                 item["day_type"],
-                item["player_name"],
+                clean_text(item["player_name"], MAX_PLAYER_NAME_LENGTH),
                 item["player_id"],
                 validate_safe_url(item.get("avatar_url")),
                 serialize_backpack_urls(parse_backpack_urls(item.get("backpack_url"))),
-                item.get("alliance_name"),
+                clean_text(item.get("alliance_name"), MAX_ALLIANCE_LENGTH),
                 item["resources"],
                 raw_data_str,
                 feasible_slots_str,
@@ -735,7 +740,9 @@ def update_alliance(event_uid):
     secret = g.admin_secret
 
     submission_id = request.form.get("submission_id")
-    new_alliance_name = request.form.get("alliance_name").strip()
+    new_alliance_name = clean_text(
+        request.form.get("alliance_name"), MAX_ALLIANCE_LENGTH
+    )
 
     audit_logger.info(
         f"ADMIN: Update alliance for submission {submission_id} to {new_alliance_name} in event {event_uid}"

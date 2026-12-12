@@ -3,6 +3,7 @@
 import json
 import math
 import re
+import unicodedata
 from typing import Any
 
 MAX_RESOURCE_VALUE = 100_000_000
@@ -75,6 +76,41 @@ def parse_resource_int(
         return 0
 
     return max(0, min(val, max_val))
+
+
+# Invisible characters that reverse text direction, which can disguise a name
+_BIDI_CONTROLS = {
+    chr(c) for c in (*range(0x202A, 0x202F), *range(0x2066, 0x206A), 0x200E, 0x200F)
+}
+
+
+def clean_text(raw: Any, max_length: int) -> str:
+    """Return one line of trimmed text, at most max_length characters long.
+
+    Removes control and text-direction characters and collapses whitespace.
+    Symbols, emoji and every script are kept, because player names use them.
+    Escaping for HTML happens where the text is displayed, not here.
+    """
+    if raw is None:
+        return ""
+    text = " ".join(str(raw).split())
+    text = "".join(
+        ch
+        for ch in text
+        if ch not in _BIDI_CONTROLS and unicodedata.category(ch) not in ("Cc", "Cs")
+    )
+    return text[:max_length].strip()
+
+
+def clean_slots(raw: Any, slot_count: int) -> list[int]:
+    """Parse submitted time slots into a sorted list of unique, valid indexes."""
+    try:
+        parsed = json.loads(raw) if isinstance(raw, str) else raw
+    except (ValueError, RecursionError):
+        return []
+    if not isinstance(parsed, list):
+        return []
+    return sorted({s for s in parsed if type(s) is int and 0 <= s < slot_count})
 
 
 def parse_json_list(raw: Any, default: list | None = None) -> list[Any]:
