@@ -37,6 +37,7 @@ from ..services import (
     get_event_by_uid,
 )
 from ..utils import (
+    clean_multiline_text,
     clean_slots,
     clean_text,
     parse_json_list,
@@ -458,7 +459,7 @@ def add_report_comment(token: str):
     if report is None:
         return "Report not found", 404
 
-    message = str(request.form.get("message") or "").strip()[:2000]
+    message = clean_multiline_text(request.form.get("message"), 2000)
     if not message:
         return "Message cannot be empty", 400
 
