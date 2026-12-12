@@ -353,7 +353,7 @@
                                             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                                             <input type="hidden" name="secret" value="{{ secret }}">
                                             <input type="hidden" name="submission_id" value="{{ sub.id }}">
-                                            <input type="text" name="alliance_name" value="{{ sub.alliance_name }}" 
+                                            <input type="text" name="alliance_name" maxlength="9" value="{{ sub.alliance_name }}" 
                                                    class="bg-kvk-gray-700 border-kvk-gray-700 rounded-md text-xs text-gray-200 px-2 py-1 w-24 focus:ring-kvk-gold focus:border-kvk-gold">
                                             <button type="submit" class="text-xs bg-kvk-gray-600 text-white px-1.5 py-1 rounded hover:bg-kvk-gray-500" title="{{ t('admin_save_alliance') }}">
                                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor">

@@ -801,7 +801,7 @@ def _compute_day_demand_and_friction(
                             "requested_slots": [
                                 slot_labels[idx]
                                 for idx in fslots
-                                if 0 <= idx < slot_count
+                                if isinstance(idx, int) and 0 <= idx < slot_count
                             ],
                         }
                     )

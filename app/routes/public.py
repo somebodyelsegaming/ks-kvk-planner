@@ -22,7 +22,14 @@ from werkzeug.utils import secure_filename
 from config import Config
 
 from .. import database
-from ..constants import DAY_FORM_CONFIG, compute_score
+from ..constants import (
+    DAY_FORM_CONFIG,
+    DEFAULT_SLOT_COUNT,
+    MAX_ALLIANCE_LENGTH,
+    MAX_PLAYER_ID_LENGTH,
+    MAX_PLAYER_NAME_LENGTH,
+    compute_score,
+)
 from ..logic import get_ordered_active_days
 from ..services import (
     create_or_replace_submission,
@@ -31,6 +38,8 @@ from ..services import (
     get_locked_days,
 )
 from ..utils import (
+    clean_slots,
+    clean_text,
     parse_json_list,
     parse_resource_int,
     serialize_backpack_urls,
@@ -200,12 +209,14 @@ def submit(event_uid):
         return "Event not found", 404
 
     player_id = "".join(request.form.get("player_id", "").split())
-    player_name = request.form.get("player_name", "").strip()
-    alliance_name = request.form.get("alliance_name", "").strip()
+    player_name = clean_text(request.form.get("player_name"), MAX_PLAYER_NAME_LENGTH)
+    alliance_name = clean_text(request.form.get("alliance_name"), MAX_ALLIANCE_LENGTH)
 
     # Server-side validation (use isdecimal() so superscripts like '²' are rejected cleanly)
     if not player_id or not player_id.isdecimal():
         return "Invalid Player ID: Must be numeric", 400
+    if len(player_id) > MAX_PLAYER_ID_LENGTH:
+        return "Invalid Player ID: Too long", 400
     player_id = "".join(str(int(ch)) for ch in player_id)
 
     if not player_name:
@@ -307,9 +318,10 @@ def submit(event_uid):
     locked_days = get_locked_days(db, event_uid, player_id)
     kept_days = []
 
+    slot_count = event["slot_count"] or DEFAULT_SLOT_COUNT
     for day_type, field_mapping in DAY_FORM_CONFIG.items():
-        feasible_slots = request.form.get(f"slots-{day_type}", "[]")
-        if feasible_slots == "[]":
+        feasible_slots = clean_slots(request.form.get(f"slots-{day_type}"), slot_count)
+        if not feasible_slots:
             continue
         if day_type in locked_days:
             kept_days.append(day_type)
@@ -333,7 +345,7 @@ def submit(event_uid):
                 alliance_name=effective_alliance,
                 score=score,
                 raw_data=raw_data,
-                feasible_slots_json=feasible_slots,
+                feasible_slots_json=json.dumps(feasible_slots),
                 avatar_url=effective_avatar,
                 backpack_url=effective_backpack,
             )

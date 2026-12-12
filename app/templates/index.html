@@ -54,7 +54,7 @@
                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <div class="mb-6">
                     <label for="event_name" class="block text-sm font-medium text-gray-300 mb-1">{{ t('index_event_name_label') }}</label>
-                    <input type="text" name="event_name" id="event_name" class="mt-1 block w-full bg-kvk-gray-700 border-kvk-gray-700 rounded-md shadow-sm text-gray-200 focus:border-kvk-gold focus:ring focus:ring-kvk-gold focus:ring-opacity-50" placeholder="{{ t('index_event_name_placeholder') }}">
+                    <input type="text" name="event_name" id="event_name" maxlength="80" class="mt-1 block w-full bg-kvk-gray-700 border-kvk-gray-700 rounded-md shadow-sm text-gray-200 focus:border-kvk-gold focus:ring focus:ring-kvk-gold focus:ring-opacity-50" placeholder="{{ t('index_event_name_placeholder') }}">
                 </div>
 
                 <div class="mb-6">

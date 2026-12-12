@@ -2,6 +2,13 @@
 
 DEFAULT_SLOT_COUNT: int = 49
 
+# Field limits. In-game player IDs run up to 9 digits and alliance tags are 3
+# characters, so each limit leaves room to spare.
+MAX_PLAYER_ID_LENGTH: int = 15
+MAX_PLAYER_NAME_LENGTH: int = 32
+MAX_ALLIANCE_LENGTH: int = 9
+MAX_EVENT_NAME_LENGTH: int = 80
+
 SCORING_MULTIPLIERS: dict[str, dict[str, int]] = {
     "construction": {
         "speedups": 30,
