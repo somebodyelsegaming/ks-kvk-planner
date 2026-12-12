@@ -49,3 +49,17 @@ def test_superadmin_password_guessing_is_limited(limited):
 
 def test_reading_pages_is_not_limited(limited):
     assert {limited.get("/").status_code for _ in range(60)} == {200}
+
+
+@pytest.mark.parametrize("header, second_visitor", [("X-Real-IP", 404), ("", 429)])
+def test_visitors_are_told_apart_by_the_named_header(
+    limited, monkeypatch, header, second_visitor
+):
+    monkeypatch.setattr(Config, "CLIENT_IP_HEADER", header)
+
+    def post(address):
+        headers = {"X-Real-IP": address}
+        return limited.post("/event/none/submit", headers=headers).status_code
+
+    assert [post("203.0.113.1") for _ in range(21)][-1] == 429
+    assert post("203.0.113.2") == second_visitor
