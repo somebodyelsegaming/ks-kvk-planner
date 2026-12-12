@@ -34,6 +34,8 @@
             <p class="mb-6 text-gray-300">{{ t('signups_closed_message') }}</p>
             <a href="{{ url_for('public.locked_appointments', event_uid=event.uid) }}" class="text-kvk-gold hover:underline">{{ t('admin_finalized_btn') }}</a>
         </div>
+
+        {% include 'partials/_footer.html' %}
     </div>
 </body>
 </html>
