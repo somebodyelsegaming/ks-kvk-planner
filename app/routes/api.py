@@ -8,8 +8,9 @@ from flask import Blueprint, jsonify, redirect, request, url_for
 
 import app
 
-from .. import database
+from .. import database, limits
 from ..i18n import SUPPORTED_LANGUAGES, get_locale, normalize_lang
+from ..limits import limiter
 from ..logic import generate_short_uid, validate_custom_slug
 
 api_bp = Blueprint("api", __name__)
@@ -17,6 +18,7 @@ audit_logger = logging.getLogger("audit")
 
 
 @api_bp.route("/api/proxy/player", methods=["POST"])
+@limiter.limit(limits.LOOKUP)
 def proxy_player():
     data = request.get_json(silent=True)
     if not data or not isinstance(data, dict):
@@ -44,6 +46,7 @@ def proxy_player():
 
 
 @api_bp.route("/create", methods=["POST"])
+@limiter.limit(limits.CREATE)
 def create_event():
     event_name = request.form.get("event_name", "").strip()
     if not event_name:
@@ -125,6 +128,7 @@ def create_event():
 
 @api_bp.route("/api/translation_report", methods=["POST"])
 @api_bp.route("/api/feedback", methods=["POST"])
+@limiter.limit(limits.FEEDBACK)
 def submit_translation_report():
     """Record a user-submitted bug report, feature request, or translation issue."""
     data = request.get_json(silent=True) if request.is_json else request.form

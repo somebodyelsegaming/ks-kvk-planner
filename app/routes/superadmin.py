@@ -13,14 +13,16 @@ from flask import (
     url_for,
 )
 
-from .. import database
+from .. import database, limits
 from ..auth import require_superadmin
+from ..limits import limiter
 from ..logic import generate_slot_labels, get_superadmin_metrics
 
 superadmin_bp = Blueprint("superadmin", __name__)
 
 
 @superadmin_bp.route("/superadmin")
+@limiter.limit(limits.SUPERADMIN)
 def superadmin():
     secret = request.args.get("secret")
     if secret is not None:
