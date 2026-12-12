@@ -193,6 +193,22 @@ def serialize_backpack_urls(urls: list[str]) -> str | None:
     return json.dumps(clean_urls)
 
 
+def csv_safe(value: Any) -> Any:
+    """Keep a spreadsheet from running player-typed text as a formula.
+
+    Excel and Google Sheets treat a cell starting with one of these characters
+    as a formula. A leading apostrophe makes it plain text. A lone "-" is the
+    stand-in for "no alliance" and is harmless.
+    """
+    if (
+        isinstance(value, str)
+        and value != "-"
+        and value.lstrip().startswith(("=", "+", "-", "@"))
+    ):
+        return "'" + value
+    return value
+
+
 def format_minutes(total_minutes: int) -> str:
     """Format total minutes into human-readable duration strings (e.g. 1d 2h 5m)."""
     if not total_minutes:

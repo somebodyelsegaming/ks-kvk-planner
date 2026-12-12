@@ -37,6 +37,7 @@ from ..logic import (
 )
 from ..utils import (
     clean_text,
+    csv_safe,
     format_minutes,
     parse_backpack_urls,
     parse_json_dict,
@@ -423,10 +424,10 @@ def export_csv(event_uid, day_type):
                 [
                     day_type,
                     a["player_id"],
-                    a["player_name"],
+                    csv_safe(a["player_name"]),
                     slot_label,
                     "Locked" if a["is_locked"] else "Tentative",
-                    a["alliance_name"],
+                    csv_safe(a["alliance_name"]),
                 ]
             )
 
