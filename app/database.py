@@ -38,6 +38,7 @@ def init_db():
             admin_secret TEXT NOT NULL,
             slot_count INTEGER DEFAULT 49,
             server_id INTEGER DEFAULT NULL,
+            signups_open INTEGER NOT NULL DEFAULT 1,
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         )
     """)
@@ -58,6 +59,15 @@ def init_db():
         try:
             cursor.execute(
                 "ALTER TABLE events ADD COLUMN server_id INTEGER DEFAULT NULL"
+            )
+        except sqlite3.OperationalError as e:
+            if "duplicate column name" not in str(e):
+                raise
+
+    if "signups_open" not in columns:
+        try:
+            cursor.execute(
+                "ALTER TABLE events ADD COLUMN signups_open INTEGER NOT NULL DEFAULT 1"
             )
         except sqlite3.OperationalError as e:
             if "duplicate column name" not in str(e):

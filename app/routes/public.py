@@ -157,6 +157,8 @@ def player_form(event_uid):
     event = get_event_by_uid(db, event_uid)
     if event is None:
         return "Event not found", 404
+    if not event["signups_open"]:
+        return render_template("signups_closed.html", event=event)
 
     active_days_config = json.loads(event["active_days"])
     active_days = get_ordered_active_days(active_days_config)
@@ -197,6 +199,8 @@ def submit(event_uid):
     event = get_event_by_uid(db, event_uid)
     if event is None:
         return "Event not found", 404
+    if not event["signups_open"]:
+        return render_template("signups_closed.html", event=event), 403
 
     player_id = "".join(request.form.get("player_id", "").split())
     player_name = request.form.get("player_name", "").strip()
